@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Testimonials Test - SDN 268</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        body { padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        .test-result { padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .success { background-color: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background-color: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .info { background-color: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        button { margin: 5px; padding: 10px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1>Testimonials Functionality Test</h1>
+
+    <div class="test-section">
+        <h2>1. CMS Functions Test</h2>
+        <button onclick="testCMSAvailability()">Test CMS Availability</button>
+        <button onclick="testSaveTestimonial()">Test Save Testimonial</button>
+        <button onclick="testGetTestimonials()">Test Get Testimonials</button>
+        <div id="cms-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>2. Form Display Test</h2>
+        <button onclick="testFormToggle()">Test Form Toggle</button>
+        <div id="form-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>3. Testimonials Display Test</h2>
+        <button onclick="testTestimonialsDisplay()">Test Display</button>
+        <div id="display-test-results"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>4. Complete Form Test</h2>
+        <form id="testForm">
+            <input type="text" id="testName" placeholder="Name" required><br><br>
+            <select id="testRole" required>
+                <option value="">Select Role</option>
+                <option value="Orang Tua Siswa">Orang Tua Siswa</option>
+                <option value="Alumni">Alumni</option>
+            </select><br><br>
+            <input type="text" id="testClass" placeholder="Class (optional)"><br><br>
+            <input type="number" id="testRating" min="1" max="5" placeholder="Rating 1-5" required><br><br>
+            <textarea id="testMessage" placeholder="Message" required></textarea><br><br>
+            <button type="submit">Submit Testimonial</button>
+        </form>
+        <div id="submit-test-results"></div>
+    </div>
+
+    <!-- Testimonials Section (copied from index.html) -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Testimoni Orang Tua & Alumni</h2>
+            <p class="section-subtitle">Dengarkan cerita sukses dari keluarga besar kami</p>
+
+            <!-- Testimonial Submission Form -->
+            <div class="testimonial-form-container">
+                <button class="btn btn-light-green" id="showTestimonialForm">Kirim Testimoni</button>
+                <div class="testimonial-form" id="testimonialForm" style="display: none;">
+                    <h3>Bagikan Pengalaman Anda</h3>
+                    <form id="testimonialSubmitForm">
+                        <div class="form-group">
+                            <label for="testimonialName">Nama Lengkap *</label>
+                            <input type="text" id="testimonialName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialRole">Status *</label>
+                            <select id="testimonialRole" name="role" required>
+                                <option value="">Pilih Status</option>
+                                <option value="Orang Tua Siswa">Orang Tua Siswa</option>
+                                <option value="Alumni">Alumni</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialClass">Kelas/Tahun Lulus (Opsional)</label>
+                            <input type="text" id="testimonialClass" name="class" placeholder="Contoh: Kelas 6 atau Angkatan 2022">
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialRating">Rating *</label>
+                            <div class="rating-input">
+                                <input type="radio" id="star5" name="rating" value="5" required>
+                                <label for="star5">★</label>
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4">★</label>
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3">★</label>
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2">★</label>
+                                <input type="radio" id="star1" name="rating" value="1">
+                                <label for="star1">★</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialMessage">Pesan Testimoni *</label>
+                            <textarea id="testimonialMessage" name="message" rows="4" required placeholder="Bagikan pengalaman positif Anda tentang SDN 268 Panyileukan..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Kirim Testimoni</button>
+                            <button type="button" class="btn btn-outline" id="cancelTestimonial">Batal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <div class="testimonials-grid" id="testimonialsGrid">
+                <!-- Testimonials will be loaded here -->
+            </div>
+        </div>
+    </section>
+
+    <script src="js/cms-db.js"></script>
+    <script src="js/cms.js"></script>
+    <script src="js/script.js"></script>
+
+    <script>
+        function addTestResult(containerId, message, type = 'info') {
+            const container = document.getElementById(containerId);
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `test-result ${type}`;
+            resultDiv.textContent = message;
+            container.appendChild(resultDiv);
+        }
+
+        function clearTestResults(containerId) {
+            document.getElementById(containerId).innerHTML = '';
+        }
+
+        async function testCMSAvailability() {
+            clearTestResults('cms-test-results');
+            try {
+                if (typeof CMS !== 'undefined') {
+                    addTestResult('cms-test-results', '✅ CMS object is available', 'success');
+
+                    if (typeof CMS.saveTestimonial === 'function') {
+                        addTestResult('cms-test-results', '✅ saveTestimonial function exists', 'success');
+                    } else {
+                        addTestResult('cms-test-results', '❌ saveTestimonial function missing', 'error');
+                    }
+
+                    if (typeof CMS.getApprovedTestimonials === 'function') {
+                        addTestResult('cms-test-results', '✅ getApprovedTestimonials function exists', 'success');
+                    } else {
+                        addTestResult('cms-test-results', '❌ getApprovedTestimonials function missing', 'error');
+                    }
+                } else {
+                    addTestResult('cms-test-results', '❌ CMS object not found', 'error');
+                }
+            } catch (error) {
+                addTestResult('cms-test-results', `❌ Error: ${error.message}`, 'error');
+            }
+        }
+
+        async function testSaveTestimonial() {
+            clearTestResults('cms-test-results');
+            try {
+                const testData = {
+                    name: 'Test User',
+                    role: 'Orang Tua Siswa',
+                    class: 'Kelas 6',
+                    rating: 5,
+                    message: 'This is a test testimonial message.'
+                };
+
+                await CMS.saveTestimonial(testData);
+                addTestResult('cms-test-results', '✅ Testimonial saved successfully', 'success');
+            } catch (error) {
+                addTestResult('cms-test-results', `❌ Save failed: ${error.message}`, 'error');
+            }
+        }
+
+        async function testGetTestimonials() {
+            clearTestResults('cms-test-results');
+            try {
+                const testimonials = await CMS.getApprovedTestimonials();
+                addTestResult('cms-test-results', `✅ Retrieved ${testimonials.length} approved testimonials`, 'success');
+
+                const allTestimonials = await CMS.getTestimonials();
+                addTestResult('cms-test-results', `ℹ️ Total testimonials in system: ${allTestimonials.length}`, 'info');
+            } catch (error) {
+                addTestResult('cms-test-results', `❌ Get failed: ${error.message}`, 'error');
+            }
+        }
+
+        function testFormToggle() {
+            clearTestResults('form-test-results');
+            const form = document.getElementById('testimonialForm');
+            const button = document.getElementById('showTestimonialForm');
+
+            if (form && button) {
+                // Test showing form
+                button.click();
+                if (form.style.display === 'block') {
+                    addTestResult('form-test-results', '✅ Form shows correctly', 'success');
+                } else {
+                    addTestResult('form-test-results', '❌ Form failed to show', 'error');
+                }
+
+                // Test hiding form
+                button.click();
+                if (form.style.display === 'none') {
+                    addTestResult('form-test-results', '✅ Form hides correctly', 'success');
+                } else {
+                    addTestResult('form-test-results', '❌ Form failed to hide', 'error');
+                }
+            } else {
+                addTestResult('form-test-results', '❌ Form elements not found', 'error');
+            }
+        }
+
+        async function testTestimonialsDisplay() {
+            clearTestResults('display-test-results');
+            const grid = document.getElementById('testimonialsGrid');
+
+            if (grid) {
+                addTestResult('display-test-results', '✅ Testimonials grid found', 'success');
+
+                // Check if testimonials load
+                setTimeout(async () => {
+                    try {
+                        const testimonials = await CMS.getApprovedTestimonials();
+                        const cards = grid.querySelectorAll('.testimonial-card');
+                        addTestResult('display-test-results', `ℹ️ ${cards.length} testimonial cards displayed`, 'info');
+                    } catch (error) {
+                        addTestResult('display-test-results', `❌ Display error: ${error.message}`, 'error');
+                    }
+                }, 1000);
+            } else {
+                addTestResult('display-test-results', '❌ Testimonials grid not found', 'error');
+            }
+        }
+
+        // Test form submission
+        document.getElementById('testForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            clearTestResults('submit-test-results');
+
+            const formData = {
+                name: document.getElementById('testName').value.trim(),
+                role: document.getElementById('testRole').value,
+                class: document.getElementById('testClass').value.trim(),
+                rating: parseInt(document.getElementById('testRating').value),
+                message: document.getElementById('testMessage').value.trim()
+            };
+
+            try {
+                await CMS.saveTestimonial(formData);
+                addTestResult('submit-test-results', '✅ Testimonial submitted successfully', 'success');
+                this.reset();
+            } catch (error) {
+                addTestResult('submit-test-results', `❌ Submission failed: ${error.message}`, 'error');
+            }
+        });
+
+        // Auto-run basic tests on load
+        window.addEventListener('load', function() {
+            setTimeout(() => {
+                testCMSAvailability();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

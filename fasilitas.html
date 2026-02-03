@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fasilitas - SDN 268 Panyileukan</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .facilities-hero {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .facilities-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .facility-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .facility-icon {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            font-size: 3rem;
+        }
+
+        .facility-content {
+            padding: 1.5rem;
+        }
+
+        .facility-content h3 {
+            color: #001f5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .facility-content p {
+            color: #666;
+            font-size: 0.95rem;
+            margin: 0;
+        }
+
+        .facility-specs {
+            list-style: none;
+            padding: 1rem 0 0 0;
+            margin-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+
+        .facility-specs li {
+            padding: 0.5rem 0;
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .facility-specs li::before {
+            content: '✓ ';
+            color: #ffc107;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body data-page="fasilitas">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/logo 268 Panyileukan2.png" alt="Logo SDN 268 Panyileukan" class="logo-img">
+                    <h1>SDN 268 Panyileukan</h1>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="profil.html" class="nav-link">Profil</a></li>
+                    <li><a href="kurikulum.html" class="nav-link">Kurikulum</a></li>
+                    <li><a href="penerimaan.html" class="nav-link">Penerimaan</a></li>
+                    <li><a href="fasilitas.html" class="nav-link active">Fasilitas</a></li>
+                    <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Facilities Hero -->
+    <div class="facilities-hero">
+        <div class="container">
+            <h1>Fasilitas Sekolah</h1>
+            <p style="color: white;">Lengkap dengan peralatan modern untuk menunjang proses pembelajaran</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <section>
+            <h2 class="section-title">Fasilitas Unggulan Kami</h2>
+            
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Ruang Kelas Modern</h3>
+                        <p>Ruang kelas berstandar internasional dengan kapasitas 30-35 siswa</p>
+                        <ul class="facility-specs">
+                            <li>Dilengkapi AC dan pencahayaan LED</li>
+                            <li>Smart Board di setiap kelas</li>
+                            <li>Meja dan kursi ergonomis</li>
+                            <li>WiFi gratis di seluruh area</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Laboratorium Komputer</h3>
+                        <p>Lab komputer dengan 40 unit komputer terbaru</p>
+                        <ul class="facility-specs">
+                            <li>Processor Intel Core i5 terbaru</li>
+                            <li>Software pendidikan lengkap</li>
+                            <li>Server pembelajaran cloud</li>
+                            <li>Sistem keamanan berlapis</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Laboratorium IPA</h3>
+                        <p>Lab IPA lengkap untuk praktikum Fisika, Kimia, dan Biologi</p>
+                        <ul class="facility-specs">
+                            <li>Peralatan praktikum terkini</li>
+                            <li>Ruang kering dan ruang basah</li>
+                            <li>Prosedur keamanan standar internasional</li>
+                            <li>Bahan praktikum berkualitas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Perpustakaan Digital</h3>
+                        <p>Perpustakaan dengan koleksi 5.000+ buku dan e-books</p>
+                        <ul class="facility-specs">
+                            <li>Sistem manajemen digital</li>
+                            <li>E-book dan jurnal online</li>
+                            <li>Area baca yang nyaman</li>
+                            <li>Akses 24 jam untuk siswa</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-futbol"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Lapangan Olahraga</h3>
+                        <p>Fasilitas olahraga lengkap untuk pengembangan jasmani</p>
+                        <ul class="facility-specs">
+                            <li>Lapangan bulu tangkis</li>
+                            <li>Lapangan futsal indoor</li>
+                            <li>Lapangan basket outdoor</li>
+                            <li>Kolam renang 25 x 12 m</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Ruang Seni & Musik</h3>
+                        <p>Studio seni dan musik untuk pengembangan bakat siswa</p>
+                        <ul class="facility-specs">
+                            <li>Studio musik profesional</li>
+                            <li>Ruang tari dan yoga</li>
+                            <li>Alat musik berkualitas</li>
+                            <li>Sound system canggih</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Kantin Sehat</h3>
+                        <p>Kantin dengan menu makanan bergizi dan higienis</p>
+                        <ul class="facility-specs">
+                            <li>Menu sehat setiap hari</li>
+                            <li>Standar kebersihan HACCP</li>
+                            <li>Harga terjangkau</li>
+                            <li>Program subsidi untuk siswa kurang mampu</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-hospital"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Ruang UKS</h3>
+                        <p>Unit Kesehatan Sekolah untuk penanganan kesehatan siswa</p>
+                        <ul class="facility-specs">
+                            <li>Tenaga medis profesional</li>
+                            <li>Peralatan medis lengkap</li>
+                            <li>Kamar istirahat nyaman</li>
+                            <li>Koordinasi dengan rumah sakit terdekat</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Ruang Bimbingan Konseling</h3>
+                        <p>Ruang konseling untuk bimbingan akademis dan personal</p>
+                        <ul class="facility-specs">
+                            <li>Konselor profesional</li>
+                            <li>Program bimbingan holistik</li>
+                            <li>Ruang privasi terjamin</li>
+                            <li>Follow-up program terstruktur</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Aula Serbaguna</h3>
+                        <p>Aula dengan kapasitas 500 orang untuk berbagai acara</p>
+                        <ul class="facility-specs">
+                            <li>Sistem audio visual profesional</li>
+                            <li>Pencahayaan dan ventilasi optimal</li>
+                            <li>Area parkir luas</li>
+                            <li>Akses untuk penyandang disabilitas</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Sistem Keamanan</h3>
+                        <p>Sistem keamanan terintegrasi untuk keselamatan siswa</p>
+                        <ul class="facility-specs">
+                            <li>CCTV di semua area</li>
+                            <li>Akses kartu pintar</li>
+                            <li>Satpam profesional 24 jam</li>
+                            <li>Prosedur evakuasi terstandar</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="facility-content">
+                        <h3>Infrastruktur IT</h3>
+                    <p>Infrastruktur teknologi informasi canggih</p>
+                        <ul class="facility-specs">
+                            <li>Internet kecepatan tinggi 100 Mbps</li>
+                            <li>Server pembelajaran cloud</li>
+                            <li>Sistem backup otomatis</li>
+                            <li>Platform e-learning terintegrasi</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta" style="margin-top: 3rem;">
+            <div class="cta-content">
+                <h2>Tertarik Melihat Langsung?</h2>
+                <p>Kunjungi sekolah kami untuk melihat semua fasilitas modern yang kami miliki!</p>
+                <a href="kontak.html" class="btn btn-large" style="background-color: #ffc107; color: #001f5c;">Jadwalkan Kunjungan</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>SDN 268 adalah lembaga pendidikan yang berkomitmen memberikan pendidikan berkualitas untuk menghasilkan generasi penerus yang berkarakter dan berprestasi.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                        <li><a href="fasilitas.html">Fasilitas</a></li>
+                        <li><a href="penerimaan.html">Penerimaan</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Jl. Pendidikan No. 123, Jakarta 12345</p>
+                    <p><i class="fas fa-phone"></i> (021) 1234-5678</p>
+                    <p><i class="fas fa-envelope"></i> info@sdn268.sch.id</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="color: white;">&copy; 2025 SDN 268 Panyileukan Kota Bandung. All rights reserved. | Privacy Policy | Terms of Service | <a href="admin.html" style="color: white; text-decoration: none; font-weight: 600;">Admin</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cms.js"></script>
+    <script src="js/cms-db.js"></script>
+</body>
+</html>

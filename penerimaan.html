@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Penerimaan Siswa Mutasi - SDN 268 Panyileukan</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admission-hero {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .admission-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .admission-requirements {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .requirement-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .requirement-card h3 {
+            color: #001f5c;
+            margin-bottom: 1rem;
+        }
+
+        .requirement-card ul {
+            list-style-position: inside;
+            line-height: 1.8;
+        }
+
+        .admission-form {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            margin: 2rem 0;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #001f5c;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #001f5c;
+            box-shadow: 0 0 5px rgba(0, 31, 92, 0.3);
+        }
+
+        .form-group input.error,
+        .form-group textarea.error,
+        .form-group select.error {
+            border-color: #dc3545;
+            background-color: #ffe5e5;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .admission-form h2 {
+            color: #001f5c;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section:last-child {
+            border-bottom: none;
+        }
+
+        .form-section h3 {
+            color: #003d99;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .checkbox-group {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            width: auto;
+        }
+
+        .submit-btn {
+            background-color: #001f5c;
+            color: white;
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .submit-btn:hover {
+            background-color: #003d99;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 31, 92, 0.3);
+        }
+
+        .reset-btn {
+            background-color: #6c757d;
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 1rem;
+        }
+
+        .reset-btn:hover {
+            background-color: #5a6268;
+        }
+
+        .form-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .success-message {
+            background-color: #d4edda;
+            color: #155724;
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .timeline-admission {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .timeline-step {
+            text-align: center;
+            padding: 1.5rem;
+            background: #f8f9fa;
+            border-radius: 10px;
+            position: relative;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 40px;
+            background: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #001f5c;
+            font-weight: bold;
+        }
+
+        .timeline-step:nth-child(1)::before { content: '1'; }
+        .timeline-step:nth-child(2)::before { content: '2'; }
+        .timeline-step:nth-child(3)::before { content: '3'; }
+        .timeline-step:nth-child(4)::before { content: '4'; }
+
+        .timeline-step h3 {
+            color: #001f5c;
+            margin-top: 1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .checkbox-group {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .form-buttons {
+                flex-direction: column;
+            }
+
+            .reset-btn {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+<body data-page="penerimaan">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/logo 268 Panyileukan2.png" alt="Logo SDN 268 Panyileukan" class="logo-img">
+                    <h1>SDN 268 Panyileukan</h1>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="profil.html" class="nav-link">Profil</a></li>
+                    <li><a href="kurikulum.html" class="nav-link">Kurikulum</a></li>
+                    <li><a href="penerimaan.html" class="nav-link active">Penerimaan</a></li>
+                    <li><a href="fasilitas.html" class="nav-link">Fasilitas</a></li>
+                    <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Admission Hero -->
+    <div class="admission-hero">
+        <div class="container">
+            <h1>Penerimaan Siswa Mutasi</h1>
+            <p style="color: white;">Bergabunglah dengan keluarga SDN 268 Panyileukan Kota Bandung dan raih masa depan cerah!</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Timeline Penerimaan -->
+        <section>
+            <h2 class="section-title">Tahapan Penerimaan</h2>
+            <div class="timeline-admission">
+                <div class="timeline-step">
+                    <h3>Pendaftaran</h3>
+                    <p>Isi formulir pendaftaran dan upload dokumen yang diperlukan</p>
+                </div>
+                <div class="timeline-step">
+                    <h3>Seleksi Administrasi</h3>
+                    <p>Tim kami akan melakukan verifikasi dokumen yang Anda kirimkan</p>
+                </div>
+                <div class="timeline-step">
+                    <h3>Pengumuman</h3>
+                    <p>Hasil seleksi melalui pemberitahuan langsung dari Bidang Kesiswaan atau PPID SDN 268 Panyileukan kepada Orang tua siswa bersangkutan.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Requirements -->
+        <section>
+            <h2 class="section-title">Persyaratan Pendaftaran</h2>
+            <div class="admission-requirements">
+                <div class="requirement-card">
+                    <h3><i class="fas fa-file-alt"></i> Persyaratan Umum</h3>
+                    <ul>
+                        <li>Fotokopi akta kelahiran</li>
+                        <li>Fotokopi KK (Kartu Keluarga)</li>
+                        <li>Pas foto 3x4 (8 lembar)</li>
+                        <li>Surat keterangan dari sekolah asal</li>
+                        <li>Rapor dari sekolah asal (2 semester terakhir)</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-card">
+                    <h3><i class="fas fa-check"></i> Persyaratan Khusus</h3>
+                    <ul>
+                        <li>Tidak sedang mendaftar di sekolah lain</li>
+                        <li>Kesehatan fisik dan mental yang baik</li>
+                        <li>Lulus tes wawancara</li>
+                        <li>Siap mengikuti peraturan sekolah</li>
+                    </ul>
+                </div>
+
+                <div class="requirement-card">
+                    <h3><i class="fas fa-calendar"></i> Jadwal Penerimaan</h3>
+                    <p>Hubungi : Kesiswaan atau PPID SDN 268 Panyileukan Kota Bandung</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Form -->
+        <section class="admission-form">
+            <h2>Formulir Mutasi Online</h2>
+            <div class="success-message" id="successMessage">
+                <strong>Berhasil!</strong> Formulir pendaftaran Anda telah dikirim. Kami akan menghubungi Anda dalam waktu 24 jam.
+            </div>
+
+            <form id="admissionForm" method="POST" action="#" enctype="multipart/form-data">
+                <!-- Data Pribadi Siswa -->
+                <div class="form-section">
+                    <h3><i class="fas fa-user"></i> Data Pribadi Siswa</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="studentName">Nama Lengkap Siswa *</label>
+                            <input type="text" id="studentName" name="studentName" required minlength="3">
+                        </div>
+                        <div class="form-group">
+                            <label for="studentGender">Jenis Kelamin *</label>
+                            <select id="studentGender" name="studentGender" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="birthDate">Tanggal Lahir *</label>
+                            <input type="date" id="birthDate" name="birthDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="birthPlace">Tempat Lahir *</label>
+                            <input type="text" id="birthPlace" name="birthPlace" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="previousSchool">Asal Sekolah *</label>
+                        <input type="text" id="previousSchool" name="previousSchool" required placeholder="Nama sekolah asal">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="studentAddress">Alamat Siswa *</label>
+                        <textarea id="studentAddress" name="studentAddress" rows="3" required placeholder="Jl. ... RT ... RW ..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Data Orang Tua / Wali -->
+                <div class="form-section">
+                    <h3><i class="fas fa-family"></i> Data Orang Tua / Wali</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="fatherName">Nama Ayah *</label>
+                            <input type="text" id="fatherName" name="fatherName" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="motherName">Nama Ibu *</label>
+                            <input type="text" id="motherName" name="motherName" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="parentPhone">Nomor Telepon Orang Tua *</label>
+                            <input type="tel" id="parentPhone" name="parentPhone" required placeholder="Contoh: 082123456789">
+                        </div>
+                        <div class="form-group">
+                            <label for="parentEmail">Email Orang Tua *</label>
+                            <input type="email" id="parentEmail" name="parentEmail" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="parentAddress">Alamat Orang Tua *</label>
+                        <textarea id="parentAddress" name="parentAddress" rows="3" required placeholder="Jl. ... RT ... RW ..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Alamat Sekolah Asal -->
+                <div class="form-section">
+                    <h3><i class="fas fa-school"></i> Alamat Sekolah Asal</h3>
+
+                    <div class="form-group">
+                        <label for="schoolNpsn">NPSN Sekolah (Nomor)</label>
+                        <input type="number" id="schoolNpsn" name="schoolNpsn" placeholder="Masukkan NPSN">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schoolKelurahan">Kelurahan</label>
+                            <input type="text" id="schoolKelurahan" name="schoolKelurahan" placeholder="Kelurahan">
+                        </div>
+                        <div class="form-group">
+                            <label for="schoolKecamatan">Kecamatan</label>
+                            <input type="text" id="schoolKecamatan" name="schoolKecamatan" placeholder="Kecamatan">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="schoolKabKota">Kab/Kota</label>
+                            <input type="text" id="schoolKabKota" name="schoolKabKota" placeholder="Kabupaten/Kota">
+                        </div>
+                        <div class="form-group">
+                            <label for="schoolProvinsi">Provinsi</label>
+                            <input type="text" id="schoolProvinsi" name="schoolProvinsi" placeholder="Provinsi">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Informasi Tambahan -->
+                <div class="form-section">
+                    <h3><i class="fas fa-info-circle"></i> Informasi Tambahan</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="registrationClass">Mendaftar untuk Kelas *</label>
+                            <select id="registrationClass" name="registrationClass" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="1">Kelas 1</option>
+                                <option value="2">Kelas 2</option>
+                                <option value="3">Kelas 3</option>
+                                <option value="4">Kelas 4</option>
+                                <option value="5">Kelas 5</option>
+                                <option value="6">Kelas 6</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="healthCondition">Kondisi Kesehatan *</label>
+                            <select id="healthCondition" name="healthCondition" required>
+                                <option value="">-- Pilih --</option>
+                                <option value="Sangat Baik">Sangat Baik</option>
+                                <option value="Baik">Baik</option>
+                                <option value="Cukup">Cukup</option>
+                                <option value="Ada Alergi">Ada Alergi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="specialInfo">Informasi Khusus (jika ada) *</label>
+                        <textarea id="specialInfo" name="specialInfo" rows="3" placeholder="Misal: kebutuhan khusus, prestasi, dll."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Kompetensi/Prestasi *</label>
+                        <div class="checkbox-group">
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="achievement1" name="achievements" value="Akademis">
+                                <label for="achievement1">Akademis</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="achievement2" name="achievements" value="Olahraga">
+                                <label for="achievement2">Olahraga</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="achievement3" name="achievements" value="Seni">
+                                <label for="achievement3">Seni</label>
+                            </div>
+                            <div class="checkbox-item">
+                                <input type="checkbox" id="achievement4" name="achievements" value="Lainnya">
+                                <label for="achievement4">Lainnya</label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="documentUpload">Upload Kartu Keluarga (Foto/PDF)</label>
+                        <input type="file" id="documentUpload" name="documentUpload" accept=".pdf,.jpg,.jpeg,.png">
+                        <small style="color: #666; display: block; margin-top: 0.5rem;">Format: PDF, JPG, JPEG, PNG (Max: 5MB)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="akteKelahiranUpload">Upload Akte Kelahiran (Foto/PDF)</label>
+                        <input type="file" id="akteKelahiranUpload" name="akteKelahiranUpload" accept=".pdf,.jpg,.jpeg,.png">
+                        <small style="color: #666; display: block; margin-top: 0.5rem;">Format: PDF, JPG, JPEG, PNG (Max: 5MB)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="suratMutasiUpload">Upload Surat Mutasi Sekolah asal (Foto/PDF)</label>
+                        <input type="file" id="suratMutasiUpload" name="suratMutasiUpload" accept=".pdf,.jpg,.jpeg,.png">
+                        <small style="color: #666; display: block; margin-top: 0.5rem;">Format: PDF, JPG, JPEG, PNG (Max: 5MB)</small>
+                    </div>
+                </div>
+
+                <!-- Persetujuan -->
+                <div class="form-section">
+                    <div class="checkbox-item" style="margin-bottom: 1rem;">
+                        <input type="checkbox" id="terms" name="terms" required>
+                        <label for="terms" style="margin: 0;">Saya setuju dengan syarat dan ketentuan penerimaan siswa mutasi *</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="newsletter" name="newsletter">
+                        <label for="newsletter" style="margin: 0;">Saya ingin menerima informasi terbaru dari SDN 268</label>
+                    </div>
+                </div>
+
+                <!-- Buttons -->
+                <div class="form-buttons">
+                    <button type="submit" class="submit-btn">Kirim Pendaftaran</button>
+                    <button type="reset" class="reset-btn">Bersihkan Form</button>
+                </div>
+            </form>
+        </section>
+
+        <!-- FAQ -->
+        <section style="margin-top: 2rem;">
+            <h2 class="section-title">Pertanyaan Umum</h2>
+            <div style="display: grid; gap: 1.5rem;">
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;">Berapa biaya pendaftaran?</h4>
+                    <p style="margin: 0;">gratis tidak dipungut biaya</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;">Apakah ada tes masuk?</h4>
+                    <p style="margin: 0;">Ya, ada tes akademik dan wawancara untuk mengetahui kesiapan dan potensi calon siswa.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;">Berapa kuota penerimaan siswa baru?</h4>
+                    <p style="margin: 0;">Kuota penerimaan berbeda untuk setiap tingkat kelas. Rata-rata 200-250 siswa baru setiap tahunnya.</p>
+                </div>
+                <div style="background: #f8f9fa; padding: 1.5rem; border-radius: 8px;">
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;">Bagaimana jika tidak diterima?</h4>
+                    <p style="margin: 0;">Tidak masalah, kami akan memberikan saran dan masukan untuk pengembangan diri calon siswa ke depannya.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>SDN 268 adalah lembaga pendidikan yang berkomitmen memberikan pendidikan berkualitas untuk menghasilkan generasi penerus yang berkarakter dan berprestasi.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                        <li><a href="fasilitas.html">Fasilitas</a></li>
+                        <li><a href="penerimaan.html">Penerimaan</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Komp. Bumi Panyileukan G.15 No. 23, RT. 01/RW. 07, Kelurahan Cipadung Kidul, Kecamatan Panyileukan, Kota Bandung, Jawa Barat</p>
+                    <p><i class="fas fa-phone"></i> (022)-87882549</p>
+                    <p><i class="fas fa-envelope"></i> info@ sdn268panyileukan@gmail.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="color: white;">&copy; 2025 SDN 268 Panyileukan Kota Bandung. All rights reserved. | Privacy Policy | Terms of Service | <a href="admin.html" style="color: white; text-decoration: none; font-weight: 600;">Admin</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/google-drive-api.js"></script>
+    <script>
+        // Wait for Google API to be ready (optional for file upload)
+        let googleAPIReady = false;
+
+        // Check if Google API is ready
+        function checkGoogleAPIReady() {
+            if (window.googleDriveAPI && window.googleDriveAPI.tokenClient && window.googleDriveAPI.isAuthenticated !== undefined) {
+                googleAPIReady = true;
+                console.log('Google Drive API is ready');
+                return true;
+            }
+            return false;
+        }
+
+        // Poll for Google API readiness (timeout after 10 seconds)
+        const apiCheckInterval = setInterval(() => {
+            if (checkGoogleAPIReady()) {
+                clearInterval(apiCheckInterval);
+                // Enable submit button once API is ready
+                const submitBtn = document.querySelector('#admissionForm button[type="submit"]');
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.title = '';
+                }
+            }
+        }, 500);
+
+        // Keep button disabled until Google API is ready
+        setTimeout(() => {
+            clearInterval(apiCheckInterval);
+            const submitBtn = document.querySelector('#admissionForm button[type="submit"]');
+            if (submitBtn && submitBtn.disabled) {
+                submitBtn.disabled = false;
+                submitBtn.title = 'Form siap dikirim (upload file wajib jika ada file)';
+            }
+        }, 10000);
+
+        // Initially disable submit button until API is ready or timeout
+        document.addEventListener('DOMContentLoaded', function() {
+            const submitBtn = document.querySelector('#admissionForm button[type="submit"]');
+            if (submitBtn && !googleAPIReady) {
+                submitBtn.disabled = true;
+                submitBtn.title = 'Menunggu Google API siap...';
+            }
+        });
+
+        // Form submission handler with Google Drive upload
+        document.getElementById('admissionForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            // Show loading state
+            const submitBtn = this.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.textContent = 'Mengupload file...';
+            submitBtn.disabled = true;
+
+            try {
+                // Collect form data
+                const formData = new FormData(this);
+                const studentName = formData.get('studentName');
+
+                // Prepare files for upload
+                const filesToUpload = [];
+                const kartuKeluargaFile = formData.get('documentUpload');
+                const akteKelahiranFile = formData.get('akteKelahiranUpload');
+                const suratMutasiFile = formData.get('suratMutasiUpload');
+
+                // Validate and prepare Kartu Keluarga file
+                if (kartuKeluargaFile && kartuKeluargaFile.size > 0) {
+                    const validation = googleDriveAPI.validateFile(kartuKeluargaFile);
+                    if (!validation.valid) {
+                        throw new Error(`Kartu Keluarga: ${validation.error}`);
+                    }
+                    filesToUpload.push({
+                        file: kartuKeluargaFile,
+                        fileName: googleDriveAPI.generateUniqueFileName(kartuKeluargaFile.name, studentName + '_KK'),
+                        mimeType: kartuKeluargaFile.type,
+                        originalName: kartuKeluargaFile.name,
+                        type: 'kartu_keluarga'
+                    });
+                }
+
+                // Validate and prepare Akte Kelahiran file
+                if (akteKelahiranFile && akteKelahiranFile.size > 0) {
+                    const validation = googleDriveAPI.validateFile(akteKelahiranFile);
+                    if (!validation.valid) {
+                        throw new Error(`Akte Kelahiran: ${validation.error}`);
+                    }
+                    filesToUpload.push({
+                        file: akteKelahiranFile,
+                        fileName: googleDriveAPI.generateUniqueFileName(akteKelahiranFile.name, studentName + '_Akte'),
+                        mimeType: akteKelahiranFile.type,
+                        originalName: akteKelahiranFile.name,
+                        type: 'akte_kelahiran'
+                    });
+                }
+
+                // Validate and prepare Surat Mutasi file
+                if (suratMutasiFile && suratMutasiFile.size > 0) {
+                    const validation = googleDriveAPI.validateFile(suratMutasiFile);
+                    if (!validation.valid) {
+                        throw new Error(`Surat Mutasi Sekolah asal: ${validation.error}`);
+                    }
+                    filesToUpload.push({
+                        file: suratMutasiFile,
+                        fileName: googleDriveAPI.generateUniqueFileName(suratMutasiFile.name, studentName + '_Surat_Mutasi'),
+                        mimeType: suratMutasiFile.type,
+                        originalName: suratMutasiFile.name,
+                        type: 'surat_mutasi'
+                    });
+                }
+
+                // Upload files to Google Drive (completely optional - never blocks form submission)
+                let uploadResults = [];
+                let uploadAttempted = false;
+                let uploadSuccessCount = 0;
+
+                if (filesToUpload.length > 0) {
+                    uploadAttempted = true;
+                    console.log(`Attempting to upload ${filesToUpload.length} file(s) to Google Drive...`);
+
+                    try {
+                        submitBtn.textContent = 'Mengupload ke Google Drive...';
+
+                        // Check if Google API is ready
+                        if (!googleAPIReady) {
+                            console.log('Google API not ready, skipping upload');
+                            throw new Error('Google API not initialized - files will be saved locally only');
+                        }
+
+                        uploadResults = await googleDriveAPI.uploadMultipleFiles(filesToUpload);
+
+                        // Check for upload failures
+                        const failedUploads = uploadResults.filter(result => !result.success);
+                        if (failedUploads.length > 0) {
+                            const errorMessages = failedUploads.map(fail => `${fail.originalName}: ${fail.error}`).join('\n');
+                            console.warn(`Some file uploads failed:\n${errorMessages}`);
+                        }
+
+                        const successfulUploads = uploadResults.filter(result => result.success);
+                        uploadSuccessCount = successfulUploads.length;
+                        if (successfulUploads.length > 0) {
+                            console.log(`Successfully uploaded ${successfulUploads.length} file(s) to Google Drive`);
+                        }
+
+                    } catch (uploadError) {
+                        console.warn('Google Drive upload failed completely:', uploadError.message);
+                        console.log('Form will still be submitted with data saved locally');
+                        // Reset uploadResults to empty array
+                        uploadResults = [];
+                        uploadSuccessCount = 0;
+                    }
+                }
+
+                // Prepare mutation data with file information
+                const mutationData = {
+                    studentName: studentName,
+                    studentGender: formData.get('studentGender'),
+                    birthDate: formData.get('birthDate'),
+                    birthPlace: formData.get('birthPlace'),
+                    previousSchool: formData.get('previousSchool'),
+                    studentAddress: formData.get('studentAddress'),
+                    fatherName: formData.get('fatherName'),
+                    motherName: formData.get('motherName'),
+                    parentPhone: formData.get('parentPhone'),
+                    parentEmail: formData.get('parentEmail'),
+                    parentAddress: formData.get('parentAddress'),
+                    schoolNpsn: formData.get('schoolNpsn'),
+                    schoolKelurahan: formData.get('schoolKelurahan'),
+                    schoolKecamatan: formData.get('schoolKecamatan'),
+                    schoolKabKota: formData.get('schoolKabKota'),
+                    schoolProvinsi: formData.get('schoolProvinsi'),
+                    registrationClass: formData.get('registrationClass'),
+                    healthCondition: formData.get('healthCondition'),
+                    specialInfo: formData.get('specialInfo'),
+                    achievements: formData.getAll('achievements'),
+                    terms: formData.get('terms') ? true : false,
+                    newsletter: formData.get('newsletter') ? true : false,
+                    timestamp: new Date().toISOString(),
+                    uploadedFiles: uploadResults.map(result => ({
+                        type: filesToUpload.find(f => f.originalName === result.originalName)?.type,
+                        originalName: result.originalName,
+                        fileId: result.fileId,
+                        fileName: result.fileName,
+                        webViewLink: result.webViewLink,
+                        downloadUrl: result.downloadUrl,
+                        uploadTimestamp: new Date().toISOString()
+                    }))
+                };
+
+                // Save to localStorage
+                submitBtn.textContent = 'Menyimpan data...';
+                const existingMutations = JSON.parse(localStorage.getItem('student_mutations') || '[]');
+                existingMutations.push(mutationData);
+                localStorage.setItem('student_mutations', JSON.stringify(existingMutations));
+
+                // Show success message
+                const successMessage = document.getElementById('successMessage');
+                let messageText = '<strong>Berhasil!</strong> Formulir pendaftaran telah disimpan.';
+
+                if (uploadAttempted) {
+                    if (uploadSuccessCount > 0) {
+                        messageText += `<br>✅ File berhasil diupload ke Google Drive: ${uploadSuccessCount} file(s)`;
+                        if (uploadResults.length > uploadSuccessCount) {
+                            messageText += `<br>⚠️ ${uploadResults.length - uploadSuccessCount} file gagal diupload`;
+                        }
+                    } else {
+                        messageText += '<br>⚠️ Upload file ke Google Drive gagal, namun data tersimpan secara lokal';
+                    }
+                } else {
+                    messageText += '<br>ℹ️ Tidak ada file yang diupload';
+                }
+
+                successMessage.innerHTML = messageText;
+                successMessage.style.display = 'block';
+
+                // Scroll to success message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+
+                // Reset form after 5 seconds
+                setTimeout(() => {
+                    this.reset();
+                    successMessage.style.display = 'none';
+                }, 5000);
+
+                console.log('Student mutation saved successfully with Google Drive uploads');
+
+            } catch (error) {
+                console.error('Error processing form:', error);
+
+                // Show error message
+                const successMessage = document.getElementById('successMessage');
+                successMessage.innerHTML = `
+                    <strong>Kesalahan!</strong> ${error.message}
+                `;
+                successMessage.style.backgroundColor = '#f8d7da';
+                successMessage.style.color = '#721c24';
+                successMessage.style.borderColor = '#f5c6cb';
+                successMessage.style.display = 'block';
+
+                // Scroll to error message
+                successMessage.scrollIntoView({ behavior: 'smooth' });
+
+                // Reset error message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    successMessage.style.backgroundColor = '#d4edda';
+                    successMessage.style.color = '#155724';
+                    successMessage.style.borderColor = '#c3e6cb';
+                }, 5000);
+            } finally {
+                // Reset button state
+                submitBtn.textContent = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+    </script>
+    <script src="js/script.js"></script>
+    <script src="js/cms.js"></script>
+    <script src="js/cms-db.js"></script>
+</body>
+</html>

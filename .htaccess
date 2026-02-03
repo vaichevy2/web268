@@ -1,0 +1,3 @@
+# Allow OAuth popups to communicate with opener window
+Header always set Cross-Origin-Opener-Policy "unsafe-none"
+Header always set Cross-Origin-Embedder-Policy "unsafe-none"

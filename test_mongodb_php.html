@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test MongoDB PHP CRUD</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input, textarea { width: 100%; padding: 8px; }
+        button { padding: 10px 15px; background: #007bff; color: white; border: none; cursor: pointer; }
+        button:hover { background: #0056b3; }
+        .result { margin-top: 20px; padding: 10px; background: #f8f9fa; border: 1px solid #dee2e6; }
+        .error { color: red; }
+        .success { color: green; }
+    </style>
+</head>
+<body>
+    <h1>MongoDB PHP CRUD Test</h1>
+
+    <h2>Insert Data</h2>
+    <form id="insertForm">
+        <div class="form-group">
+            <label for="name">Name:</label>
+            <input type="text" id="name" name="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+        <div class="form-group">
+            <label for="message">Message:</label>
+            <textarea id="message" name="message" rows="4"></textarea>
+        </div>
+        <button type="submit">Insert Data</button>
+    </form>
+
+    <h2>Get All Data</h2>
+    <button id="getDataBtn">Get All Data</button>
+
+    <h2>Update Data</h2>
+    <form id="updateForm">
+        <div class="form-group">
+            <label for="updateId">ID to Update:</label>
+            <input type="text" id="updateId" name="id" required>
+        </div>
+        <div class="form-group">
+            <label for="updateName">New Name:</label>
+            <input type="text" id="updateName" name="name">
+        </div>
+        <div class="form-group">
+            <label for="updateEmail">New Email:</label>
+            <input type="email" id="updateEmail" name="email">
+        </div>
+        <div class="form-group">
+            <label for="updateMessage">New Message:</label>
+            <textarea id="updateMessage" name="message" rows="4"></textarea>
+        </div>
+        <button type="submit">Update Data</button>
+    </form>
+
+    <h2>Delete Data</h2>
+    <form id="deleteForm">
+        <div class="form-group">
+            <label for="deleteId">ID to Delete:</label>
+            <input type="text" id="deleteId" name="id" required>
+        </div>
+        <button type="submit">Delete Data</button>
+    </form>
+
+    <div id="result" class="result"></div>
+
+    <script>
+        // Helper function to send POST requests
+        async function sendRequest(action, formData) {
+            const data = new FormData();
+            data.append('action', action);
+            for (let [key, value] of formData.entries()) {
+                data.append(key, value);
+            }
+
+            try {
+                const response = await fetch('mongodb_crud.php', {
+                    method: 'POST',
+                    body: data
+                });
+                const result = await response.json();
+                displayResult(result);
+            } catch (error) {
+                displayResult({ success: false, message: 'Error: ' + error.message });
+            }
+        }
+
+        // Helper function to send GET requests
+        async function getAllData() {
+            try {
+                const response = await fetch('mongodb_crud.php');
+                const result = await response.json();
+                displayResult(result);
+            } catch (error) {
+                displayResult({ success: false, message: 'Error: ' + error.message });
+            }
+        }
+
+        // Display result
+        function displayResult(result) {
+            const resultDiv = document.getElementById('result');
+            if (result.success) {
+                resultDiv.innerHTML = '<div class="success">' + result.message + '</div>';
+                if (result.data) {
+                    resultDiv.innerHTML += '<pre>' + JSON.stringify(result.data, null, 2) + '</pre>';
+                }
+            } else {
+                resultDiv.innerHTML = '<div class="error">' + result.message + '</div>';
+            }
+        }
+
+        // Event listeners
+        document.getElementById('insertForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            sendRequest('insert', formData);
+        });
+
+        document.getElementById('getDataBtn').addEventListener('click', getAllData);
+
+        document.getElementById('updateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            sendRequest('update', formData);
+        });
+
+        document.getElementById('deleteForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const formData = new FormData(this);
+            sendRequest('delete', formData);
+        });
+    </script>
+</body>
+</html>

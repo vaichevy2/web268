@@ -1,0 +1,2802 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cross-Origin-Opener-Policy" content="unsafe-none">
+    <title>Admin Dashboard - SDN 268 Panyileukan Kota Bandung</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-header img {
+            height: 40px;
+            width: auto;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin: 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #ffc107;
+        }
+
+        .sidebar-nav i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #001f5c;
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info .username {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: #001f5c;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #001f5c;
+            margin: 0.5rem 0;
+        }
+
+        .card-label {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #001f5c;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background-color: #001f5c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #003d99;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-box {
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-left: 4px solid #001f5c;
+            border-radius: 4px;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-nav a {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            max-width: 90%;
+            max-height: 90%;
+            overflow: auto;
+            position: relative;
+        }
+
+        .close {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+        }
+
+        .modal img {
+            max-width: 100%;
+            max-height: 100%;
+        }
+
+        /* Status classes for comments */
+        .status-approved {
+            color: #28a745;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            color: #ffc107;
+            font-weight: 600;
+        }
+    </style>
+    <script src="js/cms.js"></script>
+    <script src="js/cms-db.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo 268 Panyileukan2.png" alt="Logo">
+                <h2>Admin</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#website" class="nav-link" data-section="website"><i class="fas fa-globe"></i> Konten Website</a></li>
+                <li><a href="#berita" class="nav-link" data-section="berita"><i class="fas fa-newspaper"></i> Berita & Acara</a></li>
+                <li><a href="#staff" class="nav-link" data-section="staff"><i class="fas fa-users"></i> Data Staff</a></li>
+                <li><a href="#galeri" class="nav-link" data-section="galeri"><i class="fas fa-images"></i> Galeri</a></li>
+                <li><a href="#kontak" class="nav-link" data-section="kontak"><i class="fas fa-phone"></i> Kontak</a></li>
+                <li><a href="#mutasi-siswa" class="nav-link" data-section="mutasi-siswa"><i class="fas fa-exchange-alt"></i> Mutasi Siswa</a></li>
+                <li><a href="#ssl-certificates" class="nav-link" data-section="ssl-certificates"><i class="fas fa-shield-alt"></i> SSL Certificates</a></li>
+                <li><a href="#pengaturan" class="nav-link" data-section="pengaturan"><i class="fas fa-cog"></i> Pengaturan</a></li>
+                <li><a href="#komentar" class="nav-link" data-section="komentar"><i class="fas fa-comments"></i> Komentar</a></li>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p style="color: #666; margin-top: 0.5rem;">SDN 268 Panyileukan Kota Bandung</p>
+                </div>
+                <div class="user-info">
+                    <div>
+                        <div class="username" id="adminUsername"></div>
+                        <div style="font-size: 0.85rem; color: #999;">Administrator</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Total Pengunjung</div>
+                            <i class="fas fa-eye card-icon"></i>
+                        </div>
+                        <div class="card-value">1,234</div>
+                        <div class="card-label">Bulan ini</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Formulir Pendaftaran</div>
+                            <i class="fas fa-file-alt card-icon"></i>
+                        </div>
+                        <div class="card-value">45</div>
+                        <div class="card-label">Menunggu review</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Konten Website</div>
+                            <i class="fas fa-file-lines card-icon"></i>
+                        </div>
+                        <div class="card-value">6</div>
+                        <div class="card-label">Halaman aktif</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Galeri Foto</div>
+                            <i class="fas fa-image card-icon"></i>
+                        </div>
+                        <div class="card-value">128</div>
+                        <div class="card-label">Total foto</div>
+                    </div>
+
+                    <div class="card" id="contact-card" onclick="navigateToContact()" style="cursor: pointer;">
+                        <div class="card-header">
+                            <div class="card-title">Pesan Kontak</div>
+                            <i class="fas fa-envelope card-icon"></i>
+                        </div>
+                        <div class="card-value" id="contact-count">0</div>
+                        <div class="card-label">Klik untuk melihat pesan</div>
+                    </div>
+
+                    <div class="card" id="comments-card" onclick="navigateToComments()" style="cursor: pointer;">
+                        <div class="card-header">
+                            <div class="card-title">Jumlah Komentar</div>
+                            <i class="fas fa-comments card-icon"></i>
+                        </div>
+                        <div class="card-value" id="comments-count">0</div>
+                        <div class="card-label">Klik untuk melihat komentar</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Informasi Selamat Datang
+                    </h2>
+                    <p>Selamat datang di Admin Dashboard SDN 268 Panyileukan Kota Bandung. Panel ini dirancang untuk memudahkan pengelolaan konten website sekolah.</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Login Terakhir</div>
+                            <div class="info-value" id="lastLoginInfo">-</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Nama Admin</div>
+                            <div class="info-value" id="adminNameInfo">Administrator</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Status</div>
+                            <div class="info-value" style="color: #28a745;">✓ Aktif</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Website Content Section -->
+            <section id="website-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-globe"></i>
+                        Kelola Konten Website
+                    </h2>
+                    <p>Kelola dan edit konten dari setiap halaman website sekolah.</p>
+                    
+                    <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <button class="btn" onclick="switchEditor('index')"><i class="fas fa-edit"></i> Edit Halaman Home</button>
+                        <button class="btn" onclick="switchEditor('profil')"><i class="fas fa-edit"></i> Edit Halaman Profil</button>
+                        <button class="btn" onclick="switchEditor('kurikulum')"><i class="fas fa-edit"></i> Edit Halaman Kurikulum</button>
+                        <button class="btn" onclick="switchEditor('penerimaan')"><i class="fas fa-edit"></i> Edit Halaman Penerimaan</button>
+                        <button class="btn" onclick="switchEditor('fasilitas')"><i class="fas fa-edit"></i> Edit Halaman Fasilitas</button>
+                        <button class="btn" onclick="switchEditor('kontak')"><i class="fas fa-edit"></i> Edit Halaman Kontak</button>
+                    </div>
+
+                    <!-- Editor Container -->
+                    <div id="editor-container" style="display: none; margin-top: 2rem; padding: 2rem; background: white; border-radius: 8px; border: 1px solid #ddd;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 id="editor-title" style="margin: 0;"></h3>
+                            <button class="btn btn-secondary" onclick="closeEditor()"><i class="fas fa-times"></i> Tutup</button>
+                        </div>
+                        <form id="editor-form" onsubmit="savePageContent(event);">
+                            <div id="editor-fields"></div>
+                            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                                <button type="submit" class="btn"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                                <button type="button" class="btn btn-secondary" onclick="previewPageContent()"><i class="fas fa-eye"></i> Pratinjau</button>
+                                <button type="button" class="btn btn-secondary" onclick="resetPageEditor()"><i class="fas fa-redo"></i> Atur Ulang</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <h3 style="margin-top: 0;">Statistik Perubahan</h3>
+                        <div id="cms-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div><strong>Total Edit:</strong> <span id="stat-edits">0</span></div>
+                            <div><strong>Halaman Diubah:</strong> <span id="stat-pages">0</span></div>
+                            <div><strong>Penyimpanan:</strong> <span id="stat-storage">Loading...</span></div>
+                        </div>
+
+                        <!-- Backup History -->
+                        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ddd;">
+                            <h4 style="margin-top: 0; margin-bottom: 1rem;">Riwayat Backup</h4>
+                            <div id="backup-history" style="background: white; border: 1px solid #ddd; border-radius: 4px; max-height: 200px; overflow-y: auto;">
+                                <p style="padding: 1rem; color: #999; text-align: center; margin: 0;">Loading backup history...</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" onclick="exportBackup()" style="margin-top: 0;"><i class="fas fa-download"></i> Backup Data</button>
+                            <button class="btn btn-secondary" onclick="document.getElementById('importFile').click();" style="margin-top: 0;"><i class="fas fa-upload"></i> Restore Backup</button>
+                            <button class="btn btn-secondary" onclick="autoBackupToDb()" style="margin-top: 0;"><i class="fas fa-save"></i> Simpan ke DB</button>
+                            <button class="btn btn-secondary" onclick="showBackupHistory()" style="margin-top: 0;"><i class="fas fa-history"></i> Riwayat</button>
+                        </div>
+                        <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importBackupFile(event)">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Berita & Acara Section -->
+            <section id="berita-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-newspaper"></i>
+                        Kelola Berita & Acara
+                    </h2>
+                    <button class="btn" onclick="addNews()"><i class="fas fa-plus"></i> Tambah Berita</button>
+                    <button class="btn btn-secondary" onclick="viewNews()" style="margin-left: 0.5rem;"><i class="fas fa-list"></i> Lihat Daftar</button>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Fitur ini memungkinkan Anda menambahkan, mengedit, dan menghapus berita serta acara sekolah. Konten akan ditampilkan di halaman website.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Staff Section -->
+            <section id="staff-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-users"></i>
+                        Kelola Data Staff
+                    </h2>
+                    <button class="btn" onclick="addStaff()"><i class="fas fa-plus"></i> Tambah Staff</button>
+                    <button class="btn btn-secondary" onclick="viewStaff()" style="margin-left: 0.5rem;"><i class="fas fa-list"></i> Lihat Daftar</button>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Kelola informasi staff sekolah termasuk guru, kepala sekolah, dan pegawai lainnya.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeri Section -->
+            <section id="galeri-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-images"></i>
+                        Kelola Galeri Foto
+                    </h2>
+                    <button class="btn" onclick="uploadGallery()"><i class="fas fa-cloud-upload-alt"></i> Upload Foto</button>
+                    <button class="btn btn-secondary" onclick="refreshGallery()" style="margin-left: 0.5rem;"><i class="fas fa-sync"></i> Refresh</button>
+                    <button class="btn btn-secondary" onclick="syncGalleryToMongoDB()" style="margin-left: 0.5rem;"><i class="fas fa-database"></i> Sync to MongoDB (JS)</button>
+                    <button class="btn btn-secondary" onclick="syncGalleryToMongoDBPHP()" style="margin-left: 0.5rem;"><i class="fas fa-database"></i> Sync to MongoDB (PHP)</button>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Upload dan kelola foto-foto sekolah untuk ditampilkan di galeri website.</p>
+                    </div>
+
+                    <!-- Gallery Photos Grid -->
+                    <div id="gallery-photos-container" style="margin-top: 2rem;">
+                        <h3 style="margin-bottom: 1rem; color: #001f5c;">Foto yang Telah Diupload</h3>
+                        <div id="gallery-photos-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1.5rem;">
+                            <!-- Photos will be loaded here -->
+                        </div>
+                        <div id="gallery-empty-state" style="text-align: center; padding: 3rem; color: #666; display: none;">
+                            <i class="fas fa-images" style="font-size: 3rem; color: #ddd; margin-bottom: 1rem;"></i>
+                            <p>Belum ada foto di galeri. Klik "Upload Foto" untuk menambahkan foto pertama.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Kontak Section -->
+            <section id="kontak-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-phone"></i>
+                        Kelola Informasi Kontak
+                    </h2>
+                    <button class="btn" onclick="switchEditor('kontak')"><i class="fas fa-edit"></i> Edit Halaman Kontak</button>
+                    <button class="btn btn-secondary" onclick="viewContactInfo()" style="margin-left: 0.5rem;"><i class="fas fa-eye"></i> Lihat Informasi Kontak</button>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Kelola informasi kontak sekolah termasuk alamat, nomor telepon, email, dan informasi lainnya yang akan ditampilkan di halaman kontak website.</p>
+                    </div>
+
+                    <!-- Contact Submissions Table -->
+                    <div style="margin-top: 2rem; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; background-color: white; border: 1px solid #ddd;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #ddd;">
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 50px;">No</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Nama Lengkap</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Email</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Nomor Telepon</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Subjek</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 300px;">Pesan</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Tanggal</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="contact-submissions-table-body">
+                                <!-- Data rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Contact Information Display -->
+                    <div id="contact-info-display" style="margin-top: 2rem; padding: 1.5rem; background-color: white; border-radius: 6px; border: 1px solid #ddd; display: none;">
+                        <h3 style="margin-top: 0; margin-bottom: 1rem;">Informasi Kontak Saat Ini</h3>
+                        <div id="contact-info-content" style="color: #666;">
+                            <!-- Contact information will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Mutasi Siswa Section -->
+            <section id="mutasi-siswa-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-exchange-alt"></i>
+                        Kelola Mutasi Siswa
+                    </h2>
+                    <button class="btn" onclick="addStudentMutation()"><i class="fas fa-plus"></i> Tambah Mutasi</button>
+                    <button class="btn btn-secondary" onclick="viewStudentMutations()" style="margin-left: 0.5rem;"><i class="fas fa-list"></i> Lihat Daftar</button>
+                    <button class="btn btn-secondary" onclick="exportStudentMutationsToExcel()" style="margin-left: 0.5rem;"><i class="fas fa-file-excel"></i> Export Excel</button>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Kelola data mutasi siswa masuk dan keluar sekolah. Fitur ini membantu dalam pencatatan dan pelaporan mutasi siswa.</p>
+                    </div>
+
+                    <div style="margin-top: 2rem; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; min-width: 2500px; background-color: white; border: 1px solid #ddd;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #ddd;">
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 50px;">No</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Nama Lengkap Siswa</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Jenis Kelamin</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Tanggal Lahir</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Tempat Lahir</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Asal Sekolah</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Alamat Siswa</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Nama Ayah</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Nama Ibu</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 180px;">Nomor Telepon Orang Tua</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Email Orang Tua</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Alamat Orang Tua</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">NPSN Sekolah</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Kelurahan</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Kecamatan</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Kab/Kota</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Provinsi</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Mendaftar untuk Kelas</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Kondisi Kesehatan</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Informasi Khusus (jika ada)</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Kompetensi/Prestasi</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 180px;">Upload Kartu Keluarga</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 180px;">Upload Akte Kelahiran</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 180px;">Surat Mutasi Sekolah Asal</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 250px;">Saya setuju dengan syarat dan ketentuan penerimaan siswa baru (checkbox)</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 250px;">Saya ingin menerima informasi terbaru dari SDN 268 (checkbox)</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="student-mutations-table-body">
+                                <!-- Data rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pengaturan Section -->
+            <section id="pengaturan-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-cog"></i>
+                        Pengaturan
+                    </h2>
+                <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Nama Sekolah</div>
+                            <input type="text" value="SDN 268 Panyileukan Kota Bandung" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Email Sekolah</div>
+                            <input type="email" value="sdn268@bandung.sch.id" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">No Telepon</div>
+                            <input type="tel" value="(022) 1234567" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Status Sinkronisasi</div>
+                            <div id="sync-status" style="color: #666; font-weight: 600;">Memeriksa...</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">URL Online</div>
+                            <div id="online-url" style="color: #4CAF50; font-weight: 600; word-break: break-all;">https://unforestallable-semicellulous-emmanuel.ngrok-free.dev</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Sinkronisasi Terakhir</div>
+                            <div id="last-sync" style="color: #666;">Belum pernah</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">GitHub Token</div>
+                            <input type="password" id="github-token" placeholder="Masukkan token GitHub" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; font-size: 0.85rem;">
+                            <button onclick="saveGitHubToken()" style="margin-top: 0.5rem; padding: 0.25rem 0.5rem; font-size: 0.8rem;">Simpan</button>
+                        </div>
+                    </div>
+                    <div style="margin-top: 1.5rem; display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <button class="btn" onclick="saveSettings()"><i class="fas fa-save"></i> Simpan Pengaturan</button>
+                        <button class="btn btn-secondary" onclick="manualSync()" id="sync-btn"><i class="fas fa-sync"></i> Sinkronisasi Manual</button>
+                        <button class="btn btn-secondary" onclick="toggleOnlineMode()" id="online-mode-btn"><i class="fas fa-globe"></i> Mode Online</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SSL Certificates Section -->
+            <section id="ssl-certificates-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-shield-alt"></i>
+                        Kelola SSL Certificates
+                    </h2>
+                    <button class="btn" onclick="addSSLCertificate()"><i class="fas fa-plus"></i> Tambah Certificate</button>
+                    <button class="btn btn-secondary" onclick="viewSSLCertificates()" style="margin-left: 0.5rem;"><i class="fas fa-list"></i> Lihat Daftar</button>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Kelola sertifikat SSL untuk domain website sekolah. Fitur ini membantu dalam monitoring dan manajemen sertifikat keamanan.</p>
+                    </div>
+
+                    <!-- SSL Certificates Table -->
+                    <div style="margin-top: 2rem; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; background-color: white; border: 1px solid #ddd;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #ddd;">
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 50px;">No</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">ID</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">URI</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">Domain</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 120px;">Region</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 150px;">CNAME Target</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Status</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 200px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="ssl-certificates-table-body">
+                                <!-- SSL certificates data rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Komentar Section -->
+            <section id="komentar-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-comments"></i>
+                        Kelola Komentar
+                    </h2>
+                    <p>Kelola komentar dan feedback dari pengunjung website sekolah.</p>
+
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Fitur ini memungkinkan Anda melihat, mengelola, dan merespons komentar yang diberikan oleh pengunjung website sekolah melalui form "Bagikan Pengalaman Anda".</p>
+                        <button class="btn" onclick="loadComments()" style="margin-top: 1rem;"><i class="fas fa-sync"></i> Refresh Komentar</button>
+                    </div>
+
+                    <!-- Comments Table -->
+                    <div style="margin-top: 2rem; overflow-x: auto;">
+                        <table style="width: 100%; border-collapse: collapse; background-color: white; border: 1px solid #ddd;">
+                            <thead>
+                                <tr style="background-color: #f8f9fa; border-bottom: 2px solid #ddd;">
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Nama Lengkap</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Status</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 200px;">Kelas/Tahun Lulus (Opsional)</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 100px;">Rating</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: left; font-weight: 600; min-width: 300px;">Pesan Testimoni</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Tanggal</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 150px;">Status</th>
+                                    <th style="padding: 0.75rem; border: 1px solid #ddd; text-align: center; font-weight: 600; min-width: 200px;">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="comments-table-body">
+                                <!-- Comments data rows will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- File Preview Modal -->
+    <div id="fileModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal()">&times;</span>
+            <h3 id="modalTitle">Preview File</h3>
+            <div id="modalBody">
+                <!-- File content will be displayed here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Student Mutation Modal -->
+    <div id="addMutationModal" class="modal">
+        <div class="modal-content" style="max-width: 90%; max-height: 90%; overflow-y: auto;">
+            <span class="close" onclick="closeAddMutationModal()">&times;</span>
+            <h3>Tambah Mutasi Siswa</h3>
+            <form id="add-mutation-form" onsubmit="saveStudentMutation(event)">
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                    <div>
+                        <label for="studentName">Nama Lengkap Siswa *</label>
+                        <input type="text" id="studentName" name="studentName" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="studentGender">Jenis Kelamin *</label>
+                        <select id="studentGender" name="studentGender" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">Pilih Jenis Kelamin</option>
+                            <option value="Laki-laki">Laki-laki</option>
+                            <option value="Perempuan">Perempuan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="birthDate">Tanggal Lahir *</label>
+                        <input type="date" id="birthDate" name="birthDate" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="birthPlace">Tempat Lahir *</label>
+                        <input type="text" id="birthPlace" name="birthPlace" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="previousSchool">Asal Sekolah *</label>
+                        <input type="text" id="previousSchool" name="previousSchool" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="studentAddress">Alamat Siswa *</label>
+                        <textarea id="studentAddress" name="studentAddress" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label for="fatherName">Nama Ayah *</label>
+                        <input type="text" id="fatherName" name="fatherName" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="motherName">Nama Ibu *</label>
+                        <input type="text" id="motherName" name="motherName" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="parentPhone">Nomor Telepon Orang Tua *</label>
+                        <input type="tel" id="parentPhone" name="parentPhone" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="parentEmail">Email Orang Tua</label>
+                        <input type="email" id="parentEmail" name="parentEmail" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="parentAddress">Alamat Orang Tua *</label>
+                        <textarea id="parentAddress" name="parentAddress" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label for="schoolNpsn">NPSN Sekolah</label>
+                        <input type="text" id="schoolNpsn" name="schoolNpsn" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="schoolKelurahan">Kelurahan</label>
+                        <input type="text" id="schoolKelurahan" name="schoolKelurahan" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="schoolKecamatan">Kecamatan</label>
+                        <input type="text" id="schoolKecamatan" name="schoolKecamatan" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="schoolKabKota">Kab/Kota</label>
+                        <input type="text" id="schoolKabKota" name="schoolKabKota" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="schoolProvinsi">Provinsi</label>
+                        <input type="text" id="schoolProvinsi" name="schoolProvinsi" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="registrationClass">Mendaftar untuk Kelas *</label>
+                        <select id="registrationClass" name="registrationClass" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            <option value="">Pilih Kelas</option>
+                            <option value="1">Kelas 1</option>
+                            <option value="2">Kelas 2</option>
+                            <option value="3">Kelas 3</option>
+                            <option value="4">Kelas 4</option>
+                            <option value="5">Kelas 5</option>
+                            <option value="6">Kelas 6</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="healthCondition">Kondisi Kesehatan</label>
+                        <textarea id="healthCondition" name="healthCondition" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label for="specialInfo">Informasi Khusus (jika ada)</label>
+                        <textarea id="specialInfo" name="specialInfo" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical;"></textarea>
+                    </div>
+                    <div>
+                        <label for="achievements">Kompetensi/Prestasi</label>
+                        <textarea id="achievements" name="achievements" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical;" placeholder="Pisahkan dengan koma jika lebih dari satu"></textarea>
+                    </div>
+                    <div>
+                        <label for="kkFile">Upload Kartu Keluarga *</label>
+                        <input type="file" id="kkFile" name="kkFile" accept=".jpg,.jpeg,.png,.pdf" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="akteFile">Upload Akte Kelahiran *</label>
+                        <input type="file" id="akteFile" name="akteFile" accept=".jpg,.jpeg,.png,.pdf" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div>
+                        <label for="suratMutasiFile">Surat Mutasi Sekolah Asal *</label>
+                        <input type="file" id="suratMutasiFile" name="suratMutasiFile" accept=".jpg,.jpeg,.png,.pdf" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="terms" required>
+                            Saya setuju dengan syarat dan ketentuan penerimaan siswa baru
+                        </label>
+                    </div>
+                    <div style="grid-column: span 2;">
+                        <label style="display: flex; align-items: center; gap: 0.5rem;">
+                            <input type="checkbox" name="newsletter">
+                            Saya ingin menerima informasi terbaru dari SDN 268
+                        </label>
+                    </div>
+                </div>
+                <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddMutationModal()">Batal</button>
+                    <button type="submit" class="btn">Simpan Mutasi</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Upload Modal -->
+    <div id="galleryUploadModal" class="modal">
+        <div class="modal-content" style="max-width: 600px;">
+            <span class="close" onclick="closeGalleryUploadModal()">&times;</span>
+            <h3 style="margin-bottom: 1.5rem;">Upload Foto Galeri</h3>
+            <form id="gallery-upload-form" onsubmit="handleGalleryUpload(event)">
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="galleryTitle" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Judul Foto *</label>
+                    <input type="text" id="galleryTitle" name="title" required style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;" placeholder="Masukkan judul foto">
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="galleryDescription" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Deskripsi</label>
+                    <textarea id="galleryDescription" name="description" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; resize: vertical; min-height: 80px;" placeholder="Masukkan deskripsi foto (opsional)"></textarea>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="galleryCategory" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Kategori</label>
+                    <select id="galleryCategory" name="category" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+                        <option value="Kegiatan Sekolah">Kegiatan Sekolah</option>
+                        <option value="Acara Sekolah">Acara Sekolah</option>
+                        <option value="Fasilitas">Fasilitas</option>
+                        <option value="Kegiatan Siswa">Kegiatan Siswa</option>
+                        <option value="Prestasi">Prestasi</option>
+                        <option value="Lainnya">Lainnya</option>
+                    </select>
+                </div>
+
+                <div style="margin-bottom: 1.5rem;">
+                    <label for="galleryPhoto" style="display: block; margin-bottom: 0.5rem; font-weight: 600;">Pilih Foto *</label>
+                    <input type="file" id="galleryPhoto" name="photo" accept="image/*" required onchange="previewGalleryImage(event)" style="width: 100%; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px;">
+                    <small style="color: #666; font-size: 0.85rem;">Format: JPG, PNG, GIF, WebP. Maksimal 5MB.</small>
+                </div>
+
+                <div id="image-preview" style="margin-bottom: 1.5rem; display: none; text-align: center;">
+                    <h4 style="margin-bottom: 1rem;">Preview Gambar</h4>
+                    <img id="preview-img" src="" alt="Preview" style="max-width: 100%; max-height: 300px; border: 1px solid #ddd; border-radius: 4px;">
+                </div>
+
+                <div style="display: flex; gap: 1rem; justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary" onclick="closeGalleryUploadModal()">Batal</button>
+                    <button type="submit" class="btn" id="upload-btn">Upload Foto</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Gallery Slideshow Modal -->
+    <div id="gallerySlideshowModal" class="modal">
+        <div class="modal-content" style="max-width: 75%; max-height: 75%; padding: 0; background: #000; aspect-ratio: 16/10;">
+            <span class="close" onclick="closeGallerySlideshow()" style="color: white; font-size: 35px; position: absolute; top: 15px; right: 25px; z-index: 1001;">&times;</span>
+
+            <!-- Slideshow Container -->
+            <div id="slideshow-container" style="position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center;">
+                <!-- Previous Button -->
+                <button id="prev-btn" onclick="changeSlide(-1)" style="position: absolute; left: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 15px; font-size: 24px; cursor: pointer; border-radius: 50%; z-index: 1000;">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+
+                <!-- Image Display -->
+                <div id="slide-image-container" style="max-width: 80%; max-height: 80%; display: flex; align-items: center; justify-content: center;">
+                    <img id="slide-image" src="" alt="" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px;">
+                </div>
+
+                <!-- Next Button -->
+                <button id="next-btn" onclick="changeSlide(1)" style="position: absolute; right: 20px; top: 50%; transform: translateY(-50%); background: rgba(0,0,0,0.5); color: white; border: none; padding: 15px; font-size: 24px; cursor: pointer; border-radius: 50%; z-index: 1000;">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+
+            <!-- Image Info -->
+            <div id="slide-info" style="position: absolute; bottom: 80px; left: 50%; transform: translateX(-50%); background: rgba(0,0,0,0.7); color: white; padding: 15px; border-radius: 8px; text-align: center; max-width: 80%;">
+                <h3 id="slide-title" style="margin: 0 0 5px 0; font-size: 18px;"></h3>
+                <p id="slide-description" style="margin: 0 0 5px 0; font-size: 14px; opacity: 0.9;"></p>
+                <p id="slide-counter" style="margin: 0; font-size: 12px; opacity: 0.7;"></p>
+            </div>
+
+            <!-- Thumbnail Navigation -->
+            <div id="thumbnail-nav" style="position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%); display: flex; gap: 14px; max-width: 80%; overflow-x: auto; padding: 10px; background: rgba(0,0,0,0.5); border-radius: 8px;">
+                <!-- Thumbnails will be populated here -->
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        // Current editing page
+        let currentEditingPage = null;
+
+        // Cached gallery photos
+        let cachedGalleryPhotos = [];
+
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', async () => {
+            if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
+                window.location.href = 'admin.html';
+            }
+
+            // Ensure CMS_DB is initialized before proceeding
+            if (window.CMS_DB && typeof window.CMS_DB.init === 'function') {
+                await window.CMS_DB.init();
+            }
+
+            // Preload gallery photos in background
+            preloadGalleryPhotos();
+
+            // Display admin username
+            const adminUsername = sessionStorage.getItem('adminUsername') || 'Administrator';
+            document.getElementById('adminUsername').textContent = adminUsername;
+            document.getElementById('adminNameInfo').textContent = adminUsername;
+
+            // Display last login info
+            const loginTime = sessionStorage.getItem('loginTime');
+            if (loginTime) {
+                const date = new Date(loginTime);
+                document.getElementById('lastLoginInfo').textContent = date.toLocaleString('id-ID');
+            }
+
+            // Update contact submissions count
+            updateContactCount();
+
+            // Update comments count
+            updateCommentsCount();
+
+            // Update gallery count
+            updateGalleryCount();
+
+            // Update CMS statistics
+            updateCMSStats();
+
+            // Load backup history
+            showBackupHistory();
+
+            // Restore active section on reload or handle URL hash
+            const urlHash = window.location.hash.substring(1); // Remove the '#'
+            const activeSection = urlHash || sessionStorage.getItem('activeDashboardSection') || 'dashboard';
+            switchToSection(activeSection);
+
+            // Add event listener for gallery photo clicks
+            document.addEventListener('click', function(e) {
+                if (e.target.closest('[data-photo-action="view"]')) {
+                    e.preventDefault();
+                    const card = e.target.closest('.gallery-photo-card');
+                    if (card) {
+                        const photoIndex = parseInt(card.getAttribute('data-photo-index'));
+                        if (!isNaN(photoIndex)) {
+                            openGallerySlideshow(photoIndex);
+                        }
+                    }
+                }
+
+                // Handle delete button clicks
+                if (e.target.closest('[data-photo-action="delete"]')) {
+                    e.preventDefault();
+                    const card = e.target.closest('.gallery-photo-card');
+                    if (card) {
+                        const photoId = card.getAttribute('data-photo-id');
+                        if (photoId) {
+                            deleteGalleryPhoto(photoId);
+                        }
+                    }
+                }
+            });
+
+            // Handle URL hash changes for navigation
+            window.addEventListener('hashchange', function() {
+                const urlHash = window.location.hash.substring(1); // Remove the '#'
+                if (urlHash) {
+                    switchToSection(urlHash);
+                }
+            });
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+                // Add active class to clicked link
+                link.classList.add('active');
+
+                // Hide all sections
+                document.querySelectorAll('main > section').forEach(section => {
+                    section.style.display = 'none';
+                });
+
+                // Show selected section
+                const section = link.getAttribute('data-section');
+                const selectedSection = document.getElementById(`${section}-section`);
+                if (selectedSection) {
+                    selectedSection.style.display = 'block';
+
+                    // Save active section to sessionStorage
+                    sessionStorage.setItem('activeDashboardSection', section);
+
+                    // Load data for specific sections
+                    if (section === 'mutasi-siswa') {
+                        viewStudentMutations();
+                    } else if (section === 'kontak') {
+                        viewContactSubmissions();
+                    } else if (section === 'galeri') {
+                        loadGalleryPhotos();
+                    }
+                }
+            });
+        });
+
+        // Function to preload gallery photos in background
+        async function preloadGalleryPhotos() {
+            try {
+                // Load photos from CMS_DB and local storage
+                const [cmsPhotos, localPhotos] = await Promise.all([
+                    window.CMS_DB ? window.CMS_DB.getGalleryPhotos().catch(() => []) : [],
+                    (() => {
+                        const galleryData = localStorage.getItem('gallery_photos');
+                        return galleryData ? JSON.parse(galleryData) : [];
+                    })()
+                ]);
+
+                // Combine and deduplicate photos (prefer CMS_DB versions for original quality, then localStorage)
+                const photoMap = new Map();
+
+                // Add localStorage photos first (lowest priority)
+                localPhotos.forEach(photo => {
+                    photoMap.set(photo.id, { ...photo, source: 'localStorage' });
+                });
+
+                // Add/override with CMS_DB photos (highest priority for original quality)
+                cmsPhotos.forEach(photo => {
+                    photoMap.set(photo.id, { ...photo, source: 'cms_db' });
+                });
+
+                cachedGalleryPhotos = Array.from(photoMap.values());
+                console.log('Gallery photos preloaded:', cachedGalleryPhotos.length, 'from sources: CMS_DB:', cmsPhotos.length, 'localStorage:', localPhotos.length);
+            } catch (error) {
+                console.error('Error preloading gallery photos:', error);
+                // Fallback to localStorage only
+                const galleryData = localStorage.getItem('gallery_photos');
+                cachedGalleryPhotos = galleryData ? JSON.parse(galleryData) : [];
+            }
+        }
+
+        // Function to switch to a specific section
+        function switchToSection(sectionName) {
+            // Remove active class from all links
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+
+            // Add active class to the corresponding link
+            const link = document.querySelector(`[data-section="${sectionName}"]`);
+            if (link) {
+                link.classList.add('active');
+            }
+
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show selected section
+            const selectedSection = document.getElementById(`${sectionName}-section`);
+            if (selectedSection) {
+                selectedSection.style.display = 'block';
+
+                // Load data for specific sections
+                if (sectionName === 'mutasi-siswa') {
+                    viewStudentMutations();
+                } else if (sectionName === 'kontak') {
+                    viewContactSubmissions();
+                } else if (sectionName === 'galeri') {
+                    loadGalleryPhotos();
+                }
+            }
+        }
+
+        // CMS Functions
+        function switchEditor(page) {
+            currentEditingPage = page;
+            const pageName = CMS.PAGES[page]?.name || page;
+            
+            document.getElementById('editor-title').textContent = `Edit: ${pageName}`;
+            const fieldsContainer = document.getElementById('editor-fields');
+            fieldsContainer.innerHTML = '';
+
+            if (CMS.PAGES[page]) {
+                // Load content from CMS_DB
+                CMS_DB.getPageContent(page).then(pageContent => {
+                    CMS.PAGES[page].sections.forEach(section => {
+                        const label = formatSectionLabel(section);
+                        const currentContent = pageContent[section] || '';
+                        
+                        const fieldId = `cms-${section}`;
+                        const fieldHTML = `
+                            <div style="margin-bottom: 1.5rem;">
+                                <label for="${fieldId}" style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">
+                                    ${label}
+                                </label>
+                                <textarea
+                                    id="${fieldId}"
+                                    name="${section}"
+                                    style="width: 100%; min-height: 120px; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-family: 'Segoe UI', sans-serif; resize: vertical;"
+                                    placeholder="Masukkan konten untuk ${label}"
+                                >${currentContent}</textarea>
+                            </div>
+                        `;
+                        fieldsContainer.innerHTML += fieldHTML;
+                    });
+                }).catch(error => {
+                    console.error('Error loading page content:', error);
+                    alert('Error loading content: ' + error.message);
+                });
+            }
+
+            document.getElementById('editor-container').style.display = 'block';
+            document.getElementById('editor-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatSectionLabel(section) {
+            const labels = {
+                heroTitle: 'Judul Hero',
+                heroSubtitle: 'Subjudul Hero',
+                missionText: 'Teks Misi',
+                visionText: 'Teks Visi',
+                introText: 'Teks Pengenalan',
+                programsDescription: 'Deskripsi Program',
+                requirementsText: 'Teks Persyaratan',
+                processText: 'Teks Proses',
+                facilitiesDescription: 'Deskripsi Fasilitas',
+                principalGreeting: 'Sambutan Kepala Sekolah',
+                contactInfo: 'Informasi Kontak'
+            };
+            return labels[section] || section;
+        }
+
+        function savePageContent(event) {
+            event.preventDefault();
+            
+            if (!currentEditingPage) return;
+
+            const formData = new FormData(document.getElementById('editor-form'));
+            const content = {};
+
+            for (const [key, value] of formData.entries()) {
+                content[key] = value;
+            }
+
+            // Use CMS_DB for persistent storage
+            CMS_DB.updatePageContent(currentEditingPage, content).then(() => {
+                alert('✓ Konten berhasil disimpan secara persisten!');
+                updateCMSStats();
+                closeEditor();
+            }).catch(error => {
+                console.error('Error saving content:', error);
+                alert('✗ Gagal menyimpan konten: ' + error.message);
+            });
+        }
+
+        function previewPageContent() {
+            if (!currentEditingPage) return;
+            
+            const pageName = CMS.PAGES[currentEditingPage]?.name || currentEditingPage;
+            alert(`Pratinjau konten ${pageName}\n\nBuka halaman di tab baru untuk melihat perubahan secara langsung.`);
+            window.open(currentEditingPage + '.html', '_blank');
+        }
+
+        function resetPageEditor() {
+            if (!currentEditingPage) return;
+            
+            if (confirm('Apakah Anda yakin ingin menghapus semua edit pada halaman ini? Tindakan ini tidak dapat dibatalkan.')) {
+                CMS_DB.resetPage(currentEditingPage).then(() => {
+                    alert('✓ Halaman berhasil direset ke konten asli');
+                    switchEditor(currentEditingPage);
+                    updateCMSStats();
+                }).catch(error => {
+                    console.error('Error resetting page:', error);
+                    alert('✗ Gagal reset: ' + error.message);
+                });
+            }
+        }
+
+        function closeEditor() {
+            document.getElementById('editor-container').style.display = 'none';
+            currentEditingPage = null;
+        }
+
+        function updateCMSStats() {
+            CMS_DB.getStats().then(stats => {
+                document.getElementById('stat-edits').textContent = stats.totalEdits;
+                document.getElementById('stat-pages').textContent = Object.keys(stats.pagesModified).length;
+                document.getElementById('stat-storage').textContent = stats.storage;
+                console.log('Stats updated:', stats);
+            }).catch(error => {
+                console.error('Error updating stats:', error);
+                document.getElementById('stat-storage').textContent = 'Error';
+            });
+        }
+
+        function autoBackupToDb() {
+            CMS_DB.createBackup().then(backupJson => {
+                return CMS_DB.saveBackupToDb(backupJson);
+            }).then(backupId => {
+                alert('✓ Backup berhasil disimpan ke database dengan ID: ' + backupId);
+                showBackupHistory();
+            }).catch(error => {
+                console.error('Error creating backup:', error);
+                alert('✗ Gagal membuat backup: ' + error.message);
+            });
+        }
+
+        function showBackupHistory() {
+            CMS_DB.getAllBackups().then(backups => {
+                const container = document.getElementById('backup-history');
+                
+                if (backups.length === 0) {
+                    container.innerHTML = '<p style="padding: 1rem; color: #999; text-align: center; margin: 0;">Tidak ada backup</p>';
+                    return;
+                }
+
+                let html = '<table style="width: 100%; border-collapse: collapse;">';
+                html += '<thead><tr style="background: #f5f5f5; border-bottom: 1px solid #ddd;">';
+                html += '<th style="padding: 0.75rem; text-align: left; font-weight: 600;">Nama</th>';
+                html += '<th style="padding: 0.75rem; text-align: left; font-weight: 600;">Tanggal</th>';
+                html += '<th style="padding: 0.75rem; text-align: center; font-weight: 600;">Aksi</th>';
+                html += '</tr></thead><tbody>';
+
+                backups.forEach(backup => {
+                    const date = new Date(backup.timestamp).toLocaleString('id-ID');
+                    html += '<tr style="border-bottom: 1px solid #eee;">';
+                    html += `<td style="padding: 0.75rem;">${backup.name}</td>`;
+                    html += `<td style="padding: 0.75rem;">${date}</td>`;
+                    html += `<td style="padding: 0.75rem; text-align: center;">`;
+                    html += `<button class="btn btn-secondary" onclick="restoreBackupDB(${backup.id})" style="padding: 0.5rem 0.75rem; font-size: 0.85rem; margin: 0;">Restore</button>`;
+                    html += `<button class="btn btn-secondary" onclick="deleteBackupDB(${backup.id})" style="padding: 0.5rem 0.75rem; font-size: 0.85rem; margin-left: 0.5rem; background-color: #dc3545;">Delete</button>`;
+                    html += '</td>';
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table>';
+                container.innerHTML = html;
+            }).catch(error => {
+                console.error('Error loading backup history:', error);
+                document.getElementById('backup-history').innerHTML = '<p style="padding: 1rem; color: #dc3545; text-align: center; margin: 0;">Error loading backups</p>';
+            });
+        }
+
+        function restoreBackupDB(backupId) {
+            if (confirm('Apakah Anda yakin ingin restore backup ini? Data saat ini akan ditimpa.')) {
+                CMS_DB.restoreBackupById(backupId).then(() => {
+                    alert('✓ Backup berhasil direstore');
+                    updateCMSStats();
+                    showBackupHistory();
+                }).catch(error => {
+                    console.error('Error restoring backup:', error);
+                    alert('✗ Gagal restore: ' + error.message);
+                });
+            }
+        }
+
+        function deleteBackupDB(backupId) {
+            if (confirm('Apakah Anda yakin ingin menghapus backup ini?')) {
+                CMS_DB.deleteBackup(backupId).then(() => {
+                    alert('✓ Backup berhasil dihapus');
+                    showBackupHistory();
+                }).catch(error => {
+                    console.error('Error deleting backup:', error);
+                    alert('✗ Gagal hapus: ' + error.message);
+                });
+            }
+        }
+
+        function exportBackup() {
+            CMS_DB.createBackup().then(backup => {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(backup);
+                const downloadAnchorNode = document.createElement('a');
+                downloadAnchorNode.setAttribute("href", dataStr);
+                downloadAnchorNode.setAttribute("download", `sdn268-backup-${new Date().toISOString().split('T')[0]}.json`);
+                document.body.appendChild(downloadAnchorNode);
+                downloadAnchorNode.click();
+                downloadAnchorNode.remove();
+                alert('✓ Backup berhasil diunduh');
+            }).catch(error => {
+                console.error('Error exporting backup:', error);
+                alert('✗ Gagal export: ' + error.message);
+            });
+        }
+
+        function importBackupFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                CMS_DB.restoreBackup(content).then(success => {
+                    if (success) {
+                        alert('✓ Backup berhasil direstore');
+                        updateCMSStats();
+                        document.getElementById('importFile').value = '';
+                    }
+                }).catch(error => {
+                    console.error('Error importing backup:', error);
+                    alert('✗ Gagal import: ' + error.message);
+                });
+            };
+            reader.readAsText(file);
+        }
+
+        // Functions
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                sessionStorage.clear();
+                window.location.href = 'admin.html';
+            }
+        }
+
+        function addNews() {
+            alert('Tambah berita - fitur akan segera tersedia');
+        }
+
+        function viewNews() {
+            alert('Daftar berita - fitur akan segera tersedia');
+        }
+
+        function addStaff() {
+            alert('Tambah staff - fitur akan segera tersedia');
+        }
+
+        function viewStaff() {
+            alert('Daftar staff - fitur akan segera tersedia');
+        }
+
+        function uploadGallery() {
+            document.getElementById('galleryUploadModal').style.display = 'flex';
+        }
+
+        function closeGalleryUploadModal() {
+            document.getElementById('galleryUploadModal').style.display = 'none';
+            document.getElementById('gallery-upload-form').reset();
+            document.getElementById('image-preview').style.display = 'none';
+        }
+
+        function previewGalleryImage(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const previewImg = document.getElementById('preview-img');
+                    previewImg.src = e.target.result;
+                    document.getElementById('image-preview').style.display = 'block';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        async function handleGalleryUpload(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('gallery-upload-form');
+            const formData = new FormData(form);
+            const file = formData.get('photo');
+
+            if (!file || file.size === 0) {
+                alert('Silakan pilih file gambar terlebih dahulu!');
+                return;
+            }
+
+            // Validate file size (5MB max)
+            if (file.size > 5 * 1024 * 1024) {
+                alert('Ukuran file maksimal 5MB!');
+                return;
+            }
+
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/png', 'image/jpg', 'image/gif', 'image/webp'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Format file tidak didukung. Gunakan JPG, PNG, GIF, atau WebP!');
+                return;
+            }
+
+            try {
+                // Show loading state
+                const uploadBtn = document.getElementById('upload-btn');
+                const originalText = uploadBtn.textContent;
+                uploadBtn.textContent = 'Mengupload...';
+                uploadBtn.disabled = true;
+
+                // Read file as base64 for original quality storage
+                const base64Data = await new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+
+                // Create gallery item with basic info
+                const galleryItem = {
+                    id: `local_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
+                    title: formData.get('title'),
+                    description: formData.get('description'),
+                    category: formData.get('category'),
+                    localData: base64Data, // Store original quality base64 data
+                    fileSize: file.size,
+                    fileType: file.type,
+                    uploadedAt: new Date().toISOString(),
+                    uploadedBy: sessionStorage.getItem('adminUsername') || 'Administrator',
+                    source: 'cms_db' // Mark as stored in CMS_DB
+                };
+
+                // Save to SQLite database first (primary storage)
+                if (window.sqliteDB) {
+                    await window.sqliteDB.saveGalleryPhoto(galleryItem);
+                    console.log('Photo saved to SQLite database (primary storage)');
+                }
+
+                // Save to CMS_DB (IndexedDB) for additional persistence
+                if (window.CMS_DB) {
+                    await window.CMS_DB.saveGalleryPhoto(galleryItem, file);
+                    console.log('Photo also saved to CMS_DB (IndexedDB) and uploaded to Google Drive');
+                }
+
+                // Also save to localStorage as backup for faster loading
+                const galleryData = localStorage.getItem('gallery_photos');
+                const gallery = galleryData ? JSON.parse(galleryData) : [];
+                gallery.push(galleryItem);
+                localStorage.setItem('gallery_photos', JSON.stringify(gallery));
+
+                console.log('Photo data saved to SQLite (primary), CMS_DB, Google Drive, and localStorage');
+
+                // Update version for sync detection
+                const currentVersion = parseInt(localStorage.getItem('gallery_photos_version') || '0');
+                localStorage.setItem('gallery_photos_version', (currentVersion + 1).toString());
+
+                // Update gallery count
+                updateGalleryCount();
+
+                // Update cached gallery photos to include the new photo immediately
+                cachedGalleryPhotos.unshift(galleryItem);
+
+                alert('✓ Foto berhasil diupload ke galeri dengan kualitas asli (tersimpan di CMS_DB, Google Drive, dan SQLite)!');
+                closeGalleryUploadModal();
+
+                // Refresh gallery to show the new photo
+                loadGalleryPhotos();
+
+            } catch (error) {
+                console.error('Error uploading gallery photo:', error);
+                alert('✗ Gagal mengupload foto: ' + error.message);
+            } finally {
+                // Reset loading state
+                const uploadBtn = document.getElementById('upload-btn');
+                uploadBtn.textContent = 'Upload Foto';
+                uploadBtn.disabled = false;
+            }
+        }
+
+        function viewGallery() {
+            // Load gallery data from localStorage
+            const galleryData = localStorage.getItem('gallery_photos');
+            const gallery = galleryData ? JSON.parse(galleryData) : [];
+
+            if (gallery.length === 0) {
+                alert('Belum ada foto di galeri. Silakan upload foto terlebih dahulu.');
+                return;
+            }
+
+            // Create gallery view modal
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 90%; max-height: 90%; overflow-y: auto;">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h3 style="margin-bottom: 1.5rem;">Galeri Foto Sekolah</h3>
+                    <div id="gallery-grid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; max-height: 600px; overflow-y: auto;">
+                        ${gallery.map(item => `
+                            <div style="border: 1px solid #ddd; border-radius: 8px; overflow: hidden; background: white;">
+                                <img src="${item.driveViewLink}" alt="${item.title}" style="width: 100%; height: 150px; object-fit: cover; cursor: pointer;" onclick="window.open('${item.driveViewLink}', '_blank')">
+                                <div style="padding: 0.75rem;">
+                                    <h4 style="margin: 0 0 0.5rem 0; font-size: 0.9rem; font-weight: 600;">${item.title}</h4>
+                                    <p style="margin: 0; font-size: 0.8rem; color: #666;">${item.category}</p>
+                                    <p style="margin: 0.25rem 0 0 0; font-size: 0.7rem; color: #999;">${new Date(item.uploadedAt).toLocaleDateString('id-ID')}</p>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            document.body.appendChild(modal);
+
+            // Close modal when clicking outside
+            modal.onclick = function(event) {
+                if (event.target === modal) {
+                    modal.remove();
+                }
+            };
+        }
+
+        function updateGalleryCount() {
+            const galleryData = localStorage.getItem('gallery_photos');
+            const gallery = galleryData ? JSON.parse(galleryData) : [];
+
+            // Find the gallery card by checking card titles
+            const cards = document.querySelectorAll('.card');
+            for (const card of cards) {
+                const titleElement = card.querySelector('.card-title');
+                if (titleElement && titleElement.textContent === 'Galeri Foto') {
+                    const valueElement = card.querySelector('.card-value');
+                    if (valueElement) {
+                        valueElement.textContent = gallery.length;
+                    }
+                    break;
+                }
+            }
+        }
+
+        async function loadGalleryPhotos() {
+            const gridContainer = document.getElementById('gallery-photos-grid');
+            const emptyState = document.getElementById('gallery-empty-state');
+
+            try {
+                // PRIMARY SOURCE: Load photos from SQLite database (persistent storage)
+                let photos = [];
+
+                if (window.sqliteDB) {
+                    photos = await window.sqliteDB.getGalleryPhotos();
+                    console.log('✅ Loaded', photos.length, 'photos from SQLite database (primary storage)');
+                }
+
+                // SECONDARY SOURCE: If no photos from SQLite, try CMS_DB (IndexedDB)
+                if (photos.length === 0 && window.CMS_DB) {
+                    try {
+                        photos = await window.CMS_DB.getGalleryPhotos();
+                        console.log('📦 Loaded', photos.length, 'photos from CMS_DB (IndexedDB fallback)');
+                    } catch (cmsError) {
+                        console.warn('⚠️ CMS_DB fallback failed:', cmsError);
+                    }
+                }
+
+                // TERTIARY SOURCE: If still no photos, try Google Drive API
+                if (photos.length === 0 && window.googleDriveAPI) {
+                    try {
+                        photos = await window.googleDriveAPI.getGalleryPhotos();
+                        console.log('☁️ Loaded', photos.length, 'photos from Google Drive API');
+                    } catch (driveError) {
+                        console.warn('⚠️ Google Drive API fallback failed:', driveError);
+                    }
+                }
+
+                // FINAL FALLBACK: localStorage (for backward compatibility)
+                if (photos.length === 0) {
+                    const galleryData = localStorage.getItem('gallery_photos');
+                    photos = galleryData ? JSON.parse(galleryData) : [];
+                    console.log('💾 Loaded', photos.length, 'photos from localStorage (final fallback)');
+                }
+
+                // Update cached gallery photos for faster future access
+                cachedGalleryPhotos = photos;
+
+                // Clear existing content
+                gridContainer.innerHTML = '';
+
+                if (photos.length === 0) {
+                    emptyState.style.display = 'block';
+                    return;
+                }
+
+                emptyState.style.display = 'none';
+
+                // Sort photos by upload date (newest first)
+                photos.sort((a, b) => new Date(b.uploadedAt || b.timestamp) - new Date(a.uploadedAt || a.timestamp));
+
+                // Display photos
+                photos.forEach((photo, index) => {
+                    const photoCard = document.createElement('div');
+                    photoCard.className = 'gallery-photo-card';
+                    photoCard.setAttribute('data-photo-id', photo.id);
+                    photoCard.setAttribute('data-photo-index', index);
+
+                    // Prioritize image sources: localData (original quality) > driveDownloadLink > driveViewLink > thumbnailLink
+                    const imageSrc = photo.localData || photo.driveDownloadLink || photo.driveViewLink || photo.thumbnailLink || '';
+                    const viewLink = photo.driveViewLink || photo.localData || '#';
+                    const hasLocalData = !!photo.localData;
+
+                    photoCard.innerHTML = `
+                        <div class="gallery-photo-wrapper" style="position: relative; width: 100%; aspect-ratio: 4/3; overflow: hidden; border-radius: 8px; background: #f8f9fa;">
+                            <img src="${imageSrc}"
+                                 alt="${photo.title || 'Gallery Photo'}"
+                                 style="width: 100%; height: 100%; object-fit: cover; cursor: pointer; transition: transform 0.3s ease;"
+                                 onerror="handleImageError(this, '${photo.id}')"
+                                 data-photo-action="view"
+                                 data-view-link="${viewLink}"
+                                 data-local-data="${hasLocalData}"
+                                 loading="lazy">
+                            <div class="gallery-photo-overlay" style="position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 1rem; color: white; opacity: 0; transition: opacity 0.3s ease;">
+                                <h4 style="margin: 0 0 0.5rem 0; font-size: 0.9rem; font-weight: 600;">${photo.title || 'Untitled'}</h4>
+                                <p style="margin: 0; font-size: 0.8rem; opacity: 0.9;">${photo.category || 'Gallery'}</p>
+                                <p style="margin: 0.25rem 0 0 0; font-size: 0.7rem; opacity: 0.7;">${new Date(photo.uploadedAt || photo.timestamp).toLocaleDateString('id-ID')}</p>
+                                <div class="gallery-photo-actions" style="margin-top: 0.5rem; display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-secondary" data-photo-action="view" data-view-link="${viewLink}" data-local-data="${hasLocalData}" style="padding: 0.25rem 0.5rem; font-size: 0.7rem;"><i class="fas fa-eye"></i> View</button>
+                                    <button class="btn btn-secondary" data-photo-action="delete" data-photo-id="${photo.id}" style="padding: 0.25rem 0.5rem; font-size: 0.7rem; background-color: #dc3545;"><i class="fas fa-trash"></i> Delete</button>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    // Add hover effects
+                    const wrapper = photoCard.querySelector('.gallery-photo-wrapper');
+                    const overlay = photoCard.querySelector('.gallery-photo-overlay');
+                    const img = photoCard.querySelector('img');
+
+                    wrapper.addEventListener('mouseenter', () => {
+                        overlay.style.opacity = '1';
+                        img.style.transform = 'scale(1.05)';
+                    });
+
+                    wrapper.addEventListener('mouseleave', () => {
+                        overlay.style.opacity = '0';
+                        img.style.transform = 'scale(1)';
+                    });
+
+                    gridContainer.appendChild(photoCard);
+                });
+
+                console.log('✅ Gallery photos loaded and displayed successfully:', photos.length, 'photos');
+
+            } catch (error) {
+                console.error('❌ Error loading gallery photos:', error);
+                gridContainer.innerHTML = '<p style="color: #dc3545; text-align: center; padding: 2rem;">❌ Error loading gallery photos. Please refresh the page.</p>';
+                emptyState.style.display = 'none';
+            }
+        }
+
+        // Function to view local photos
+        function viewLocalPhoto(photoId) {
+            if (window.CMS_DB) {
+                window.CMS_DB.getGalleryPhoto(photoId).then(photo => {
+                    if (photo && photo.localData) {
+                        // Open in new window/tab
+                        const newWindow = window.open('', '_blank');
+                        newWindow.document.write(`
+                            <!DOCTYPE html>
+                            <html>
+                            <head>
+                                <title>${photo.title}</title>
+                                <style>
+                                    body { margin: 0; display: flex; justify-content: center; align-items: center; min-height: 100vh; background: #000; }
+                                    img { max-width: 100%; max-height: 100vh; object-fit: contain; }
+                                </style>
+                            </head>
+                            <body>
+                                <img src="${photo.localData}" alt="${photo.title}" />
+                            </body>
+                            </html>
+                        `);
+                    }
+                }).catch(error => {
+                    console.error('Error viewing local photo:', error);
+                    alert('Gagal membuka foto lokal');
+                });
+            }
+        }
+
+        async function deleteGalleryPhoto(photoId) {
+            if (confirm('Apakah Anda yakin ingin menghapus foto ini secara permanen dari galeri? Foto akan dihapus dari penyimpanan lokal dan database.')) {
+                try {
+                    // Delete from all storage locations using GalleryManager
+                    await GalleryManager.deletePhoto(photoId);
+
+                    // Remove from DOM display
+                    const photoCard = document.querySelector(`[data-photo-id="${photoId}"]`);
+                    if (photoCard) {
+                        photoCard.remove();
+                        console.log('Photo deleted from storage and removed from display:', photoId);
+                    }
+
+                    // Update gallery count display
+                    updateGalleryCount();
+
+                    // Update cached gallery photos
+                    cachedGalleryPhotos = cachedGalleryPhotos.filter(photo => photo.id !== photoId);
+
+                    // Refresh gallery to ensure consistency between IndexedDB and localStorage
+                    await loadGalleryPhotos();
+
+                    alert('✓ Foto berhasil dihapus secara permanen dari galeri');
+                } catch (error) {
+                    console.error('Error deleting photo:', error);
+                    alert('✗ Gagal menghapus foto: ' + error.message);
+                }
+            }
+        }
+
+        function refreshGallery() {
+            loadGalleryPhotos();
+            alert('✓ Galeri berhasil diperbarui');
+        }
+
+        async function syncGalleryToMongoDB() {
+            if (!window.MongoDBSync) {
+                alert('MongoDB Sync belum dimuat. Silakan refresh halaman.');
+                return;
+            }
+
+            if (!navigator.onLine) {
+                alert('Tidak ada koneksi internet. Tidak dapat sinkronisasi dengan MongoDB.');
+                return;
+            }
+
+            if (!window.MongoDBSync.isOnline) {
+                const serverOnline = await window.MongoDBSync.checkServerStatus();
+                if (!serverOnline) {
+                    alert('Server MongoDB tidak tersedia. Silakan coba lagi nanti.');
+                    return;
+                }
+            }
+
+            try {
+                // Show loading state
+                const syncBtn = document.querySelector('button[onclick="syncGalleryToMongoDB()"]');
+                const originalText = syncBtn.textContent;
+                syncBtn.textContent = 'Menyinkronkan...';
+                syncBtn.disabled = true;
+
+                // Push gallery photos to MongoDB
+                await window.MongoDBSync.pushGalleryToMongoDB();
+
+                alert('✓ Foto galeri berhasil disinkronkan ke MongoDB!');
+
+                // Update sync status
+                if (window.updateSyncStatus) {
+                    window.updateSyncStatus();
+                }
+
+            } catch (error) {
+                console.error('Gallery sync to MongoDB failed:', error);
+
+                // Provide more specific error messages based on error type
+                let errorMessage = '✗ Sinkronisasi galeri ke MongoDB gagal: ';
+                if (error.message.includes('Failed to sync gallery to MongoDB')) {
+                    errorMessage += 'Koneksi ke MongoDB gagal. Pastikan server MongoDB berjalan dan dapat diakses.';
+                } else if (error.message.includes('NetworkError') || error.message.includes('fetch')) {
+                    errorMessage += 'Koneksi jaringan bermasalah. Periksa koneksi internet Anda.';
+                } else if (error.message.includes('500')) {
+                    errorMessage += 'Server mengalami kesalahan internal. Coba lagi nanti.';
+                } else {
+                    errorMessage += error.message;
+                }
+
+                alert(errorMessage);
+            } finally {
+                // Reset loading state
+                const syncBtn = document.querySelector('button[onclick="syncGalleryToMongoDB()"]');
+                if (syncBtn) {
+                    syncBtn.textContent = originalText;
+                    syncBtn.disabled = false;
+                }
+            }
+        }
+
+        async function syncGalleryToMongoDBPHP() {
+            if (!navigator.onLine) {
+                alert('Tidak ada koneksi internet. Tidak dapat sinkronisasi dengan MongoDB.');
+                return;
+            }
+
+            try {
+                // Show loading state
+                const syncBtn = document.querySelector('button[onclick="syncGalleryToMongoDBPHP()"]');
+                const originalText = syncBtn.textContent;
+                syncBtn.textContent = 'Menyinkronkan...';
+                syncBtn.disabled = true;
+
+                // Get gallery photos from local storage
+                const galleryData = localStorage.getItem('gallery_photos');
+                const photos = galleryData ? JSON.parse(galleryData) : [];
+
+                if (photos.length === 0) {
+                    alert('Tidak ada foto galeri untuk disinkronkan.');
+                    return;
+                }
+
+                // Send photos to PHP script for MongoDB sync
+                const response = await fetch('sync_gallery_mongodb.php?action=sync_gallery', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        photos: photos
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert(`✓ Foto galeri berhasil disinkronkan ke MongoDB!\n\nDisinkronkan: ${result.insertedCount} baru, ${result.updatedCount} diperbarui\nTotal diproses: ${result.totalProcessed}`);
+                } else {
+                    alert('✗ Sinkronisasi galeri ke MongoDB gagal: ' + result.message);
+                }
+
+            } catch (error) {
+                console.error('PHP Gallery sync to MongoDB failed:', error);
+                alert('✗ Sinkronisasi galeri ke MongoDB gagal: ' + error.message);
+            } finally {
+                // Reset loading state
+                const syncBtn = document.querySelector('button[onclick="syncGalleryToMongoDBPHP()"]');
+                if (syncBtn) {
+                    syncBtn.textContent = originalText;
+                    syncBtn.disabled = false;
+                }
+            }
+        }
+
+        // Function to handle image loading errors - show fallback instead of trying non-CORS URLs
+        async function handleImageError(imgElement, photoId) {
+            const container = imgElement.parentElement;
+            const photoCard = container.closest('.gallery-photo-card');
+            if (!photoCard) return;
+
+            // Hide the failed image
+            imgElement.style.display = 'none';
+
+            // Create fallback div with data attribute for click handling
+            const fallbackDiv = document.createElement('div');
+            fallbackDiv.className = 'image-fallback';
+            fallbackDiv.style.cssText = 'width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: #f8f9fa; color: #666; cursor: pointer;';
+            fallbackDiv.innerHTML = '<div style="text-align: center;"><i class="fas fa-image fa-2x mb-2"></i><div>Klik untuk melihat foto</div></div>';
+            fallbackDiv.setAttribute('data-photo-action', 'view');
+            container.appendChild(fallbackDiv);
+        }
+
+        function saveSettings() {
+            alert('Pengaturan akan disimpan - fitur akan segera tersedia');
+        }
+
+        // Sync Manager Functions
+        async function manualSync() {
+            if (!window.syncManager) {
+                alert('Sync Manager belum dimuat. Silakan refresh halaman.');
+                return;
+            }
+
+            const syncBtn = document.getElementById('sync-btn');
+            const originalText = syncBtn.textContent;
+            syncBtn.textContent = 'Menyinkronkan...';
+            syncBtn.disabled = true;
+
+            try {
+                await window.syncManager.manualSync();
+                alert('✓ Sinkronisasi berhasil diselesaikan!');
+                updateSyncStatus();
+            } catch (error) {
+                console.error('Manual sync failed:', error);
+                alert('✗ Sinkronisasi gagal: ' + error.message);
+            } finally {
+                syncBtn.textContent = originalText;
+                syncBtn.disabled = false;
+            }
+        }
+
+        function toggleOnlineMode() {
+            if (!window.syncManager) {
+                alert('Sync Manager belum dimuat. Silakan refresh halaman.');
+                return;
+            }
+
+            const onlineModeBtn = document.getElementById('online-mode-btn');
+            const isOnline = window.syncManager.isOnline;
+
+            if (isOnline) {
+                // Switch to offline mode
+                window.syncManager.forceOnlineMode(false);
+                onlineModeBtn.innerHTML = '<i class="fas fa-globe"></i> Mode Online';
+                onlineModeBtn.style.backgroundColor = '#6c757d';
+                alert('✓ Beralih ke mode offline');
+            } else {
+                // Switch to online mode
+                window.syncManager.forceOnlineMode(true);
+                onlineModeBtn.innerHTML = '<i class="fas fa-wifi"></i> Mode Offline';
+                onlineModeBtn.style.backgroundColor = '#28a745';
+                alert('✓ Beralih ke mode online');
+            }
+
+            updateSyncStatus();
+        }
+
+        function updateSyncStatus() {
+            if (!window.syncManager) return;
+
+            const status = window.syncManager.getSyncStatus();
+            const statusElement = document.getElementById('sync-status');
+            const onlineUrlElement = document.getElementById('online-url');
+            const lastSyncElement = document.getElementById('last-sync');
+
+            // Update sync status
+            if (status.isSyncing) {
+                statusElement.textContent = 'Menyinkronkan...';
+                statusElement.style.color = '#ffc107';
+            } else if (status.isOnline) {
+                statusElement.textContent = 'Online';
+                statusElement.style.color = '#28a745';
+            } else {
+                statusElement.textContent = 'Offline';
+                statusElement.style.color = '#6c757d';
+            }
+
+            // Update online URL
+            if (status.ngrokUrl) {
+                onlineUrlElement.textContent = status.ngrokUrl;
+            }
+
+            // Update last sync time
+            if (status.lastSyncTime) {
+                const lastSyncDate = new Date(status.lastSyncTime);
+                lastSyncElement.textContent = lastSyncDate.toLocaleString('id-ID');
+            } else {
+                lastSyncElement.textContent = 'Belum pernah';
+            }
+        }
+
+        // Initialize sync status on page load
+        window.addEventListener('load', () => {
+            // Wait a bit for sync manager to initialize
+            setTimeout(() => {
+                updateSyncStatus();
+            }, 1000);
+        });
+
+        function addStudentMutation() {
+            document.getElementById('addMutationModal').style.display = 'flex';
+        }
+
+        function closeAddMutationModal() {
+            document.getElementById('addMutationModal').style.display = 'none';
+            document.getElementById('add-mutation-form').reset();
+        }
+
+        async function saveStudentMutation(event) {
+            event.preventDefault();
+
+            const form = document.getElementById('add-mutation-form');
+            const formData = new FormData(form);
+
+            // Validate required fields
+            const requiredFields = ['studentName', 'studentGender', 'birthDate', 'birthPlace', 'previousSchool', 'studentAddress', 'fatherName', 'motherName', 'parentPhone', 'parentAddress', 'registrationClass'];
+            for (const field of requiredFields) {
+                if (!formData.get(field)) {
+                    alert(`Field ${field} wajib diisi!`);
+                    return;
+                }
+            }
+
+            // Check if terms are accepted
+            if (!formData.get('terms')) {
+                alert('Anda harus menyetujui syarat dan ketentuan!');
+                return;
+            }
+
+            try {
+                // Upload files to Google Drive
+                const uploadPromises = [];
+
+                // Upload Kartu Keluarga
+                const kkFile = formData.get('kkFile');
+                if (kkFile && kkFile.size > 0) {
+                    uploadPromises.push(
+                        googleDriveAPI.uploadFile(kkFile, googleDriveAPI.generateUniqueFileName(kkFile.name, formData.get('studentName')), kkFile.type)
+                            .then(result => ({ type: 'kk', url: result.webViewLink }))
+                    );
+                }
+
+                // Upload Akte Kelahiran
+                const akteFile = formData.get('akteFile');
+                if (akteFile && akteFile.size > 0) {
+                    uploadPromises.push(
+                        googleDriveAPI.uploadFile(akteFile, googleDriveAPI.generateUniqueFileName(akteFile.name, formData.get('studentName')), akteFile.type)
+                            .then(result => ({ type: 'akte', url: result.webViewLink }))
+                    );
+                }
+
+                // Upload Surat Mutasi
+                const suratMutasiFile = formData.get('suratMutasiFile');
+                if (suratMutasiFile && suratMutasiFile.size > 0) {
+                    uploadPromises.push(
+                        googleDriveAPI.uploadFile(suratMutasiFile, googleDriveAPI.generateUniqueFileName(suratMutasiFile.name, formData.get('studentName')), suratMutasiFile.type)
+                            .then(result => ({ type: 'surat_mutasi', url: result.webViewLink }))
+                    );
+                }
+
+                // Wait for all uploads to complete
+                const uploadResults = await Promise.all(uploadPromises);
+
+                // Create mutation object
+                const mutation = {
+                    studentName: formData.get('studentName'),
+                    studentGender: formData.get('studentGender'),
+                    birthDate: formData.get('birthDate'),
+                    birthPlace: formData.get('birthPlace'),
+                    previousSchool: formData.get('previousSchool'),
+                    studentAddress: formData.get('studentAddress'),
+                    fatherName: formData.get('fatherName'),
+                    motherName: formData.get('motherName'),
+                    parentPhone: formData.get('parentPhone'),
+                    parentEmail: formData.get('parentEmail'),
+                    parentAddress: formData.get('parentAddress'),
+                    schoolNpsn: formData.get('schoolNpsn'),
+                    schoolKelurahan: formData.get('schoolKelurahan'),
+                    schoolKecamatan: formData.get('schoolKecamatan'),
+                    schoolKabKota: formData.get('schoolKabKota'),
+                    schoolProvinsi: formData.get('schoolProvinsi'),
+                    registrationClass: formData.get('registrationClass'),
+                    healthCondition: formData.get('healthCondition'),
+                    specialInfo: formData.get('specialInfo'),
+                    achievements: formData.get('achievements') ? formData.get('achievements').split(',').map(a => a.trim()) : [],
+                    terms: formData.get('terms') === 'on',
+                    newsletter: formData.get('newsletter') === 'on',
+                    timestamp: new Date().toISOString()
+                };
+
+                // Add file URLs to mutation object
+                uploadResults.forEach(result => {
+                    if (result.type === 'kk') mutation.documentUpload = result.url;
+                    if (result.type === 'akte') mutation.akteKelahiranUpload = result.url;
+                    if (result.type === 'surat_mutasi') mutation.suratMutasiUpload = result.url;
+                });
+
+                // Save to localStorage
+                const mutationsData = localStorage.getItem('student_mutations');
+                const mutations = mutationsData ? JSON.parse(mutationsData) : [];
+                mutations.push(mutation);
+                localStorage.setItem('student_mutations', JSON.stringify(mutations));
+
+                alert('✓ Data mutasi siswa berhasil ditambahkan!');
+                closeAddMutationModal();
+                viewStudentMutations(); // Refresh the table
+
+            } catch (error) {
+                console.error('Error saving student mutation:', error);
+                alert('✗ Gagal menyimpan data mutasi siswa: ' + error.message);
+            }
+        }
+
+        function editStudentMutation(index) {
+            // Load student mutations data from localStorage
+            const mutationsData = localStorage.getItem('student_mutations');
+            const mutations = mutationsData ? JSON.parse(mutationsData) : [];
+
+            if (index >= 0 && index < mutations.length) {
+                const mutation = mutations[index];
+                // For now, show an alert with the data. In a real implementation, this would open a form.
+                alert(`Edit mutasi siswa untuk: ${mutation.studentName}\n\nFitur edit akan segera tersedia dengan form lengkap.`);
+            }
+        }
+
+        function deleteStudentMutation(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data mutasi siswa ini?')) {
+                // Load student mutations data from localStorage
+                const mutationsData = localStorage.getItem('student_mutations');
+                const mutations = mutationsData ? JSON.parse(mutationsData) : [];
+
+                if (index >= 0 && index < mutations.length) {
+                    mutations.splice(index, 1); // Remove the item at the specified index
+                    localStorage.setItem('student_mutations', JSON.stringify(mutations));
+                    viewStudentMutations(); // Refresh the table
+                    alert('✓ Data mutasi siswa berhasil dihapus');
+                }
+            }
+        }
+
+        function exportStudentMutationsToExcel() {
+            // Load student mutations data from localStorage
+            const mutationsData = localStorage.getItem('student_mutations');
+            const mutations = mutationsData ? JSON.parse(mutationsData) : [];
+
+            if (mutations.length === 0) {
+                alert('Tidak ada data mutasi siswa untuk diekspor');
+                return;
+            }
+
+            // Create CSV content
+            const headers = [
+                'No', 'Nama Lengkap Siswa', 'Jenis Kelamin', 'Tanggal Lahir', 'Tempat Lahir',
+                'Asal Sekolah', 'Alamat Siswa', 'Nama Ayah', 'Nama Ibu', 'Nomor Telepon Orang Tua',
+                'Email Orang Tua', 'Alamat Orang Tua', 'NPSN Sekolah', 'Kelurahan', 'Kecamatan',
+                'Kab/Kota', 'Provinsi', 'Mendaftar untuk Kelas', 'Kondisi Kesehatan',
+                'Informasi Khusus', 'Kompetensi/Prestasi', 'Upload Kartu Keluarga',
+                'Upload Akte Kelahiran', 'Surat Mutasi Sekolah Asal', 'Setuju Syarat', 'Berlangganan Newsletter'
+            ];
+
+            let csvContent = headers.join(',') + '\n';
+
+            mutations.forEach((mutation, index) => {
+                const row = [
+                    index + 1,
+                    `"${mutation.studentName || ''}"`,
+                    `"${mutation.studentGender || ''}"`,
+                    `"${mutation.birthDate || ''}"`,
+                    `"${mutation.birthPlace || ''}"`,
+                    `"${mutation.previousSchool || ''}"`,
+                    `"${mutation.studentAddress || ''}"`,
+                    `"${mutation.fatherName || ''}"`,
+                    `"${mutation.motherName || ''}"`,
+                    `"${mutation.parentPhone || ''}"`,
+                    `"${mutation.parentEmail || ''}"`,
+                    `"${mutation.parentAddress || ''}"`,
+                    `"${mutation.schoolNpsn || ''}"`,
+                    `"${mutation.schoolKelurahan || ''}"`,
+                    `"${mutation.schoolKecamatan || ''}"`,
+                    `"${mutation.schoolKabKota || ''}"`,
+                    `"${mutation.schoolProvinsi || ''}"`,
+                    `"Kelas ${mutation.registrationClass || ''}"`,
+                    `"${mutation.healthCondition || ''}"`,
+                    `"${mutation.specialInfo || ''}"`,
+                    `"${mutation.achievements ? mutation.achievements.join(', ') : ''}"`,
+                    `"${mutation.documentUpload ? 'Ya' : 'Tidak'}"`,
+                    `"${mutation.akteKelahiranUpload ? 'Ya' : 'Tidak'}"`,
+                    `"${mutation.terms ? 'Ya' : 'Tidak'}"`,
+                    `"${mutation.newsletter ? 'Ya' : 'Tidak'}"`
+                ];
+                csvContent += row.join(',') + '\n';
+            });
+
+            // Create and download the CSV file
+            const dataStr = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csvContent);
+            const downloadAnchorNode = document.createElement('a');
+            downloadAnchorNode.setAttribute('href', dataStr);
+            downloadAnchorNode.setAttribute('download', `mutasi_siswa_sdn268_${new Date().toISOString().split('T')[0]}.csv`);
+            document.body.appendChild(downloadAnchorNode);
+            downloadAnchorNode.click();
+            downloadAnchorNode.remove();
+
+            alert('✓ Data mutasi siswa berhasil diekspor ke Excel (CSV)');
+        }
+
+        function viewFile(fileName, fileType) {
+            const modal = document.getElementById('fileModal');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalBody = document.getElementById('modalBody');
+
+            modalTitle.textContent = `Preview: ${fileName}`;
+
+            // Clear previous content
+            modalBody.innerHTML = '';
+
+            // Get file extension
+            const fileExtension = fileName.split('.').pop().toLowerCase();
+
+            if (fileExtension === 'jpg' || fileExtension === 'jpeg' || fileExtension === 'png') {
+                // Display image
+                const img = document.createElement('img');
+                img.src = `uploads/${fileName}`; // Assuming files are in uploads folder
+                img.style.maxWidth = '100%';
+                img.style.maxHeight = '100%';
+                img.alt = fileName;
+                modalBody.appendChild(img);
+            } else if (fileExtension === 'pdf') {
+                // Display PDF
+                const iframe = document.createElement('iframe');
+                iframe.src = `uploads/${fileName}`;
+                iframe.style.width = '100%';
+                iframe.style.height = '600px';
+                iframe.style.border = 'none';
+                modalBody.appendChild(iframe);
+            } else {
+                // For other file types, show download link
+                const downloadLink = document.createElement('a');
+                downloadLink.href = `uploads/${fileName}`;
+                downloadLink.download = fileName;
+                downloadLink.textContent = `Download ${fileName}`;
+                downloadLink.style.color = '#001f5c';
+                downloadLink.style.textDecoration = 'none';
+                downloadLink.style.fontSize = '1.2rem';
+                modalBody.appendChild(downloadLink);
+            }
+
+            modal.style.display = 'flex';
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('fileModal');
+            modal.style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('fileModal');
+            if (event.target === modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        function viewFileModal(fileUrl, fileName) {
+            if (!fileUrl || fileUrl === 'undefined') {
+                alert('File tidak dapat ditampilkan. URL tidak valid.');
+                return;
+            }
+
+            // Open Google Drive file in a new tab
+            window.open(fileUrl, '_blank');
+        }
+
+        async function viewFileFromDrive(studentName, fileType) {
+            try {
+                // Map file types to their search patterns (files include timestamp in name)
+                const fileTypeMappings = {
+                    'kk': `${studentName}_KK`,
+                    'akte': `${studentName}_Akte`,
+                    'surat_mutasi': `${studentName}_Surat_M`
+                };
+
+                const searchPattern = fileTypeMappings[fileType] || `${studentName}_${fileType}`;
+                const files = await googleDriveAPI.searchFiles(searchPattern);
+
+                if (files.length > 0) {
+                    // Sort by creation time (newest first) and take the first match
+                    files.sort((a, b) => new Date(b.createdTime) - new Date(a.createdTime));
+                    const file = files[0];
+                    const viewLink = `https://drive.google.com/file/d/${file.id}/view`;
+                    viewFileModal(viewLink, `${fileType} - ${studentName}`);
+                } else {
+                    alert(`File ${fileType} untuk ${studentName} tidak ditemukan di Google Drive.`);
+                }
+            } catch (error) {
+                console.error('Error viewing file from drive:', error);
+                alert('Error: ' + error.message);
+            }
+        }
+
+        function viewContactSubmissions() {
+            // Load contact submissions data from localStorage
+            const submissionsData = localStorage.getItem('contact_submissions');
+            const submissions = submissionsData ? JSON.parse(submissionsData) : [];
+
+            const tableBody = document.getElementById('contact-submissions-table-body');
+            tableBody.innerHTML = '';
+
+            if (submissions.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = '<td colspan="8" style="text-align: center; padding: 2rem; color: #666;">Belum ada data pengiriman kontak</td>';
+                tableBody.appendChild(emptyRow);
+                return;
+            }
+
+            submissions.forEach((submission, index) => {
+                const date = new Date(submission.timestamp).toLocaleString('id-ID');
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${index + 1}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${submission.name || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${submission.email || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${submission.phone || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${submission.subject || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${submission.message || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${date}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">
+                        <button class="btn btn-secondary" onclick="deleteContactSubmission(${index})" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: #dc3545;"><i class="fas fa-trash"></i> Hapus</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function deleteContactSubmission(index) {
+            if (confirm('Apakah Anda yakin ingin menghapus data pengiriman kontak ini?')) {
+                // Load contact submissions data from localStorage
+                const submissionsData = localStorage.getItem('contact_submissions');
+                const submissions = submissionsData ? JSON.parse(submissionsData) : [];
+
+                if (index >= 0 && index < submissions.length) {
+                    submissions.splice(index, 1); // Remove the item at the specified index
+                    localStorage.setItem('contact_submissions', JSON.stringify(submissions));
+                    viewContactSubmissions(); // Refresh the table
+                    updateContactCount(); // Update the count
+                    alert('✓ Data pengiriman kontak berhasil dihapus');
+                }
+            }
+        }
+
+        function updateContactCount() {
+            // Load contact submissions data from localStorage
+            const submissionsData = localStorage.getItem('contact_submissions');
+            const submissions = submissionsData ? JSON.parse(submissionsData) : [];
+
+            // Update the contact count card
+            const contactCountElement = document.getElementById('contact-count');
+            if (contactCountElement) {
+                contactCountElement.textContent = submissions.length;
+            }
+        }
+
+        function navigateToContact() {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show kontak section
+            const kontakSection = document.getElementById('kontak-section');
+            if (kontakSection) {
+                kontakSection.style.display = 'block';
+
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                const kontakLink = document.querySelector('[data-section="kontak"]');
+                if (kontakLink) kontakLink.classList.add('active');
+
+                // Load contact submissions
+                viewContactSubmissions();
+            }
+        }
+
+        function navigateToComments() {
+            // Hide all sections
+            document.querySelectorAll('main > section').forEach(section => {
+                section.style.display = 'none';
+            });
+
+            // Show komentar section
+            const komentarSection = document.getElementById('komentar-section');
+            if (komentarSection) {
+                komentarSection.style.display = 'block';
+
+                // Update active nav link
+                document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+                const komentarLink = document.querySelector('[data-section="komentar"]');
+                if (komentarLink) komentarLink.classList.add('active');
+
+                // Load comments
+                loadComments();
+            }
+        }
+
+        async function updateCommentsCount() {
+            try {
+                const testimonials = await CMS.getTestimonials();
+                const commentsCountElement = document.getElementById('comments-count');
+                if (commentsCountElement) {
+                    commentsCountElement.textContent = testimonials.length;
+                }
+            } catch (error) {
+                console.error('Error updating comments count:', error);
+                const commentsCountElement = document.getElementById('comments-count');
+                if (commentsCountElement) {
+                    commentsCountElement.textContent = '0';
+                }
+            }
+        }
+
+        function viewStudentMutations() {
+            // Load student mutations data from localStorage
+            const mutationsData = localStorage.getItem('student_mutations');
+            const mutations = mutationsData ? JSON.parse(mutationsData) : [];
+
+            const tableBody = document.getElementById('student-mutations-table-body');
+            tableBody.innerHTML = '';
+
+            if (mutations.length === 0) {
+                const emptyRow = document.createElement('tr');
+                emptyRow.innerHTML = '<td colspan="26" style="text-align: center; padding: 2rem; color: #666;">Belum ada data mutasi siswa</td>';
+                tableBody.appendChild(emptyRow);
+                return;
+            }
+
+            mutations.forEach((mutation, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${index + 1}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.studentName || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.studentGender || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.birthDate || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.birthPlace || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.previousSchool || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.studentAddress || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.fatherName || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.motherName || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.parentPhone || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.parentEmail || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.parentAddress || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.schoolNpsn || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.schoolKelurahan || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.schoolKecamatan || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.schoolKabKota || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.schoolProvinsi || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">Kelas ${mutation.registrationClass || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.healthCondition || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd;">${mutation.specialInfo || ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${mutation.achievements ? mutation.achievements.join(', ') : ''}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;"><button class="btn btn-secondary" onclick="viewFileFromDrive('${mutation.studentName}', 'kk')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;"><i class="fas fa-eye"></i> Lihat</button></td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;"><button class="btn btn-secondary" onclick="viewFileFromDrive('${mutation.studentName}', 'akte')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;"><i class="fas fa-eye"></i> Lihat</button></td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;"><button class="btn btn-secondary" onclick="viewFileFromDrive('${mutation.studentName}', 'surat_mutasi')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem;"><i class="fas fa-eye"></i> Lihat</button></td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${mutation.terms ? '✓' : '-'}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${mutation.newsletter ? '✓' : '-'}</td>
+                    <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">
+                        <button class="btn btn-secondary" onclick="editStudentMutation(${index})" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; margin-right: 0.25rem;"><i class="fas fa-edit"></i> Edit</button>
+                        <button class="btn btn-secondary" onclick="deleteStudentMutation(${index})" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: #dc3545;"><i class="fas fa-trash"></i> Hapus</button>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        // Comments Management Functions
+        async function loadComments() {
+            try {
+                const testimonials = await CMS.getTestimonials();
+                const tableBody = document.getElementById('comments-table-body');
+                tableBody.innerHTML = '';
+
+                if (testimonials.length === 0) {
+                    const emptyRow = document.createElement('tr');
+                    emptyRow.innerHTML = '<td colspan="8" style="text-align: center; padding: 2rem; color: #666;">Belum ada komentar yang dikirim</td>';
+                    tableBody.appendChild(emptyRow);
+                    return;
+                }
+
+                testimonials.forEach((testimonial, index) => {
+                    const date = new Date(testimonial.timestamp).toLocaleString('id-ID');
+                    const status = testimonial.approved ? 'Disetujui' : 'Menunggu';
+                    const statusClass = testimonial.approved ? 'status-approved' : 'status-pending';
+
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td style="padding: 0.75rem; border: 1px solid #ddd;">${testimonial.name || ''}</td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${testimonial.role || ''}</td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd;">${testimonial.class || ''}</td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${'★'.repeat(testimonial.rating)}${'☆'.repeat(5 - testimonial.rating)}</td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd;">${testimonial.message || ''}</td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">${date}</td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;"><span class="${statusClass}">${status}</span></td>
+                        <td style="padding: 0.75rem; border: 1px solid #ddd; text-align: center;">
+                            ${!testimonial.approved ?
+                                `<button class="btn btn-secondary" onclick="approveComment('${testimonial.id}')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; margin-right: 0.25rem; background-color: #28a745;"><i class="fas fa-check"></i> Setujui</button>` :
+                                `<button class="btn btn-secondary" onclick="rejectComment('${testimonial.id}')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; margin-right: 0.25rem; background-color: #ffc107;"><i class="fas fa-times"></i> Tolak</button>`
+                            }
+                            <button class="btn btn-secondary" onclick="deleteComment('${testimonial.id}')" style="padding: 0.25rem 0.5rem; font-size: 0.8rem; background-color: #dc3545;"><i class="fas fa-trash"></i> Hapus</button>
+                        </td>
+                    `;
+                    tableBody.appendChild(row);
+                });
+            } catch (error) {
+                console.error('Error loading comments:', error);
+                alert('Gagal memuat komentar: ' + error.message);
+            }
+        }
+
+        async function approveComment(testimonialId) {
+            try {
+                await CMS.approveTestimonial(testimonialId);
+                alert('Komentar berhasil disetujui dan akan ditampilkan di website');
+                loadComments();
+            } catch (error) {
+                console.error('Error approving comment:', error);
+                alert('Gagal menyetujui komentar: ' + error.message);
+            }
+        }
+
+        async function rejectComment(testimonialId) {
+            try {
+                await CMS.deleteTestimonial(testimonialId);
+                alert('Komentar berhasil ditolak');
+                loadComments();
+            } catch (error) {
+                console.error('Error rejecting comment:', error);
+                alert('Gagal menolak komentar: ' + error.message);
+            }
+        }
+
+        async function deleteComment(testimonialId) {
+            if (confirm('Apakah Anda yakin ingin menghapus komentar ini?')) {
+                try {
+                    await CMS.deleteTestimonial(testimonialId);
+                    alert('Komentar berhasil dihapus');
+                    loadComments();
+                } catch (error) {
+                    console.error('Error deleting comment:', error);
+                    alert('Gagal menghapus komentar: ' + error.message);
+                }
+            }
+        }
+
+        // SSL Certificates Management Functions
+        function addSSLCertificate() {
+            // Create modal for adding SSL certificate
+            const modal = document.createElement('div');
+            modal.className = 'modal';
+            modal.style.display = 'flex';
+            modal.innerHTML = `
+                <div class="modal-content" style="max-width: 800px; max-height: 90%; overflow-y: auto;">
+                    <span class="close" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                    <h3 style="margin-bottom: 1.5rem;">Tambah SSL Certificate</h3>
+                    <form id="ssl-certificate-form" onsubmit="saveSSLCertificate(event)">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem;">
+                            <div>
+                                <label>ID *</label>
+                                <input type="text" name="id" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label>URI *</label>
+                                <input type="text" name="uri" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label>Created At *</label>
+                                <input type="datetime-local" name="created_at" required style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                            <div>
+                                <label>Description</label>
+                                <input type="text" name="description" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                            </div>
+                        </div>
+                        <div style="margin-top: 2rem; display: flex; gap: 1rem; justify-content: flex-end;">
+                            <button type="button" class="btn btn-secondary" onclick="this.parentElement.parentElement.parentElement.remove()">Batal</button>
+                            <button type="submit" class="btn">Simpan Certificate</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        function viewSSLCertificates() {
+            alert('Lihat daftar SSL certificates - fitur akan segera tersedia');
+        }
+
+        function saveSSLCertificate(event) {
+            event.preventDefault();
+            alert('Simpan SSL certificate - fitur akan segera tersedia');
+        }
+
+        function saveGitHubToken() {
+            const tokenInput = document.getElementById('github-token');
+            const token = tokenInput.value.trim();
+
+            if (token) {
+                localStorage.setItem('githubToken', token);
+                alert('✓ GitHub token berhasil disimpan');
+                tokenInput.value = ''; // Clear the input for security
+            } else {
+                alert('✗ Masukkan token GitHub yang valid');
+            }
+        }
+
+        // Gallery Slideshow Functions
+        let currentSlideIndex = 0;
+        let slideshowPhotos = [];
+
+        function openGallerySlideshow(startIndex) {
+            slideshowPhotos = cachedGalleryPhotos;
+            currentSlideIndex = startIndex;
+
+            if (slideshowPhotos.length === 0) {
+                alert('Tidak ada foto untuk ditampilkan');
+                return;
+            }
+
+            updateSlideshow();
+            document.getElementById('gallerySlideshowModal').style.display = 'flex';
+
+            // Add keyboard navigation
+            document.addEventListener('keydown', handleSlideshowKeydown);
+        }
+
+        function closeGallerySlideshow() {
+            document.getElementById('gallerySlideshowModal').style.display = 'none';
+            document.removeEventListener('keydown', handleSlideshowKeydown);
+        }
+
+        function handleSlideshowKeydown(event) {
+            switch(event.key) {
+                case 'ArrowLeft':
+                    changeSlide(-1);
+                    break;
+                case 'ArrowRight':
+                    changeSlide(1);
+                    break;
+                case 'Escape':
+                    closeGallerySlideshow();
+                    break;
+            }
+        }
+
+        function changeSlide(direction) {
+            currentSlideIndex += direction;
+
+            if (currentSlideIndex >= slideshowPhotos.length) {
+                currentSlideIndex = 0;
+            } else if (currentSlideIndex < 0) {
+                currentSlideIndex = slideshowPhotos.length - 1;
+            }
+
+            updateSlideshow();
+        }
+
+        function updateSlideshow() {
+            const photo = slideshowPhotos[currentSlideIndex];
+            if (!photo) return;
+
+            // Update main image
+            const slideImage = document.getElementById('slide-image');
+            const imageSrc = photo.localData || photo.driveDownloadLink || photo.driveViewLink || photo.thumbnailLink || '';
+            slideImage.src = imageSrc;
+            slideImage.alt = photo.title || 'Gallery Photo';
+
+            // Update image info
+            document.getElementById('slide-title').textContent = photo.title || 'Untitled';
+            document.getElementById('slide-description').textContent = photo.description || '';
+            document.getElementById('slide-counter').textContent = `${currentSlideIndex + 1} / ${slideshowPhotos.length}`;
+
+            // Update thumbnail navigation
+            updateThumbnailNavigation();
+        }
+
+        function updateThumbnailNavigation() {
+            const thumbnailNav = document.getElementById('thumbnail-nav');
+            thumbnailNav.innerHTML = '';
+
+            const maxThumbnails = 7; // Show max 7 thumbnails
+            const startIndex = Math.max(0, currentSlideIndex - Math.floor(maxThumbnails / 2));
+            const endIndex = Math.min(slideshowPhotos.length, startIndex + maxThumbnails);
+
+            for (let i = startIndex; i < endIndex; i++) {
+                const photo = slideshowPhotos[i];
+                const thumbnail = document.createElement('img');
+                thumbnail.src = photo.localData || photo.driveDownloadLink || photo.driveViewLink || photo.thumbnailLink || '';
+                thumbnail.alt = photo.title || 'Thumbnail';
+                thumbnail.style.cssText = 'width: 84px; height: 63px; object-fit: cover; cursor: pointer; border: 2px solid transparent; border-radius: 4px;';
+
+                if (i === currentSlideIndex) {
+                    thumbnail.style.borderColor = '#001f5c';
+                }
+
+                thumbnail.onclick = () => {
+                    currentSlideIndex = i;
+                    updateSlideshow();
+                };
+
+                thumbnailNav.appendChild(thumbnail);
+            }
+        }
+    </script>
+</body>
+</html>

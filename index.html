@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SDN 268 Panyileukan</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .modal-body {
+            padding: 0;
+        }
+
+        .modal-footer {
+            padding: 1rem;
+            border-top: 1px solid #ddd;
+            text-align: center;
+        }
+
+        /* Spinner Animation */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #001f5c;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        /* Status Classes */
+        .status-approved {
+            color: #28a745;
+            font-weight: bold;
+        }
+
+        .status-pending {
+            color: #ffc107;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body data-page="index">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/logo 268 Panyileukan2.png" alt="Logo SDN 268 Panyileukan" class="logo-img">
+                    <h1>SDN 268 Panyileukan</h1>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="profil.html" class="nav-link">Profil</a></li>
+                    <li><a href="kurikulum.html" class="nav-link">Kurikulum</a></li>
+                    <li><a href="penerimaan.html" class="nav-link">Penerimaan</a></li>
+                    <li><a href="fasilitas.html" class="nav-link">Fasilitas</a></li>
+                    <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="home">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Pendidikan Berkualitas untuk Masa Depan Cerah</h1>
+            <p class="hero-subtitle">Membangun generasi penerus bangsa yang berkarakter dan berprestasi</p>
+            <div class="hero-buttons">
+                <a href="penerimaan.html" class="btn btn-primary">Daftar Sekarang</a>
+                <a href="#whychoose" class="btn btn-secondary">Pelajari Lebih Lanjut</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Why Choose Us Section -->
+    <section class="whychoose" id="whychoose">
+        <div class="container">
+            <h2 class="section-title">Mengapa Memilih Kami?</h2>
+            <p class="section-subtitle">Kami berkomitmen memberikan pendidikan terbaik untuk masa depan anak Anda</p>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Kurikulum Modern</h3>
+                    <p>Kurikulum terpadu yang menggabungkan pembelajaran tradisional dengan teknologi digital terkini.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chalkboard-user"></i>
+                    </div>
+                    <h3>Guru Berkualitas</h3>
+                    <p>Tim pengajar bersertifikat dengan pengalaman lebih dari 10 tahun di bidang pendidikan.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h3>Fasilitas Modern</h3>
+                    <p>Ruang kelas ber-AC, lab komputer, perpustakaan digital, dan lapangan olahraga lengkap.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Pendampingan Pribadi</h3>
+                    <p>Setiap siswa mendapat perhatian khusus dan bimbingan akademik dari wali kelas.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Prestasi Terbukti</h3>
+                    <p>Alumni kami tersebar di universitas ternama dengan berbagai pencapaian gemilang.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Karakter & Kepribadian</h3>
+                    <p>Fokus pada pengembangan akhlak mulia dan kepribadian yang kuat sejak dini.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section class="gallery">
+        <div class="container">
+            <h2 class="section-title">Galeri Foto Sekolah</h2>
+            <p class="section-subtitle">Momen-momen berharga siswa kami dalam berbagai kegiatan</p>
+
+            <div class="gallery-grid">
+                <!-- Gallery photos will be loaded dynamically from dashboard uploads -->
+                <div class="gallery-item" style="grid-column: span 3; text-align: center; padding: 2rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: #001f5c; margin-bottom: 1rem;"></i>
+                    <p style="color: #666;">Memuat galeri foto...</p>
+                    <div style="margin-top: 1rem; display: flex; gap: 10px; justify-content: center;">
+                        <button onclick="loadHomeGalleryPhotos()" style="padding: 0.5rem 1rem; background: #001f5c; color: white; border: none; border-radius: 4px; cursor: pointer;">Refresh Gallery</button>
+                        <button onclick="manualSync()" style="padding: 0.5rem 1rem; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer;">🔄 Sync Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials">
+        <div class="container">
+            <h2 class="section-title">Testimoni Orang Tua & Alumni</h2>
+            <p class="section-subtitle">Dengarkan cerita sukses dari keluarga besar kami</p>
+
+            <!-- Testimonial Submission Form -->
+            <div class="testimonial-form-container">
+                <button class="btn btn-light-green" id="showTestimonialForm">Kirim Testimoni</button>
+                <div class="testimonial-form" id="testimonialForm" style="display: none;">
+                    <h3>Bagikan Pengalaman Anda</h3>
+                    <form id="testimonialSubmitForm">
+                        <div class="form-group">
+                            <label for="testimonialName">Nama Lengkap *</label>
+                            <input type="text" id="testimonialName" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialRole">Status *</label>
+                            <select id="testimonialRole" name="role" required>
+                                <option value="">Pilih Status</option>
+                                <option value="Orang Tua Siswa">Orang Tua Siswa</option>
+                                <option value="Alumni">Alumni</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialClass">Kelas/Tahun Lulus (Opsional)</label>
+                            <input type="text" id="testimonialClass" name="class" placeholder="Contoh: Kelas 6 atau Angkatan 2022">
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialRating">Rating *</label>
+                            <div class="rating-input">
+                                <input type="radio" id="star5" name="rating" value="5" required>
+                                <label for="star5">★</label>
+                                <input type="radio" id="star4" name="rating" value="4">
+                                <label for="star4">★</label>
+                                <input type="radio" id="star3" name="rating" value="3">
+                                <label for="star3">★</label>
+                                <input type="radio" id="star2" name="rating" value="2">
+                                <label for="star2">★</label>
+                                <input type="radio" id="star1" name="rating" value="1">
+                                <label for="star1">★</label>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="testimonialMessage">Pesan Testimoni *</label>
+                            <textarea id="testimonialMessage" name="message" rows="4" required placeholder="Bagikan pengalaman positif Anda tentang SDN 268 Panyileukan..."></textarea>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">Kirim Testimoni</button>
+                            <button type="button" class="btn btn-outline" id="cancelTestimonial">Batal</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Testimonial Submission Modal -->
+            <div id="testimonialModal" class="modal" style="display: none;">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h3>Mengirim Testimoni...</h3>
+                    </div>
+                    <div class="modal-body">
+                        <div class="loading-spinner" style="text-align: center; padding: 2rem;">
+                            <div class="spinner" style="border: 4px solid #f3f3f3; border-top: 4px solid #001f5c; border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: 0 auto 1rem;"></div>
+                            <p>Sedang memproses testimoni Anda...</p>
+                        </div>
+                        <div class="success-message" style="display: none; text-align: center; padding: 2rem;">
+                            <i class="fas fa-check-circle" style="font-size: 3rem; color: #28a745; margin-bottom: 1rem;"></i>
+                            <h4>Terima Kasih!</h4>
+                            <p>Testimoni Anda telah berhasil dikirim dan akan ditampilkan setelah disetujui admin.</p>
+                        </div>
+                        <div class="error-message" style="display: none; text-align: center; padding: 2rem;">
+                            <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc3545; margin-bottom: 1rem;"></i>
+                            <h4>Terjadi Kesalahan</h4>
+                            <p id="errorText">Mohon coba lagi nanti.</p>
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="text-align: center; padding: 1rem; border-top: 1px solid #ddd;">
+                        <button id="closeModalBtn" class="btn btn-secondary" style="display: none;">Tutup</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonials-grid" id="testimonialsGrid">
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Anak saya sangat senang bersekolah di sini. Guru-gurunya ramah dan pengajarannya mudah dipahami. Prestasi akademik anak saya meningkat signifikan."</p>
+                    <div class="testimonial-author">
+                        <h4>Ibu Siti Nurhaliza</h4>
+                        <p>Orang Tua Siswa Kelas 5</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Fasilitas sekolah sangat lengkap dan modern. Staf sekolah sangat profesional dalam menangani masalah pembelajaran. Saya merekomendasikan sekolah ini kepada teman-teman."</p>
+                    <div class="testimonial-author">
+                        <h4>Bapak Hendra Wijaya</h4>
+                        <p>Orang Tua Siswa Kelas 3</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Setelah lulus dari sini, saya diterima di SMA negeri terbaik. Fondasi pembelajaran yang kuat membuat saya siap menghadapi ujian dengan percaya diri."</p>
+                    <div class="testimonial-author">
+                        <h4>Andi Prasetyo</h4>
+                        <p>Alumni Angkatan 2022</p>
+                    </div>
+                </div>
+
+                <div class="testimonial-card">
+                    <div class="stars">★★★★★</div>
+                    <p>"Pengalaman terbaik saya adalah menjadi bagian dari komunitas sekolah yang solid dan supportive. Guru-guru di sini tidak hanya mengajar, tapi juga membimbing character building."</p>
+                    <div class="testimonial-author">
+                        <h4>Tasya Angelina</h4>
+                        <p>Alumni Angkatan 2021</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event & News Calendar -->
+    <section class="news">
+        <div class="container">
+            <h2 class="section-title">Kalender Acara & Berita Terbaru</h2>
+            <p class="section-subtitle">Jangan lewatkan update terbaru dari sekolah kami</p>
+            
+            <div class="news-grid">
+                <div class="news-card">
+                    <div class="news-date">
+                        <span class="day">15</span>
+                        <span class="month">FEB</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Uji Coba UN Kelas 6</h3>
+                        <p>Pelaksanaan uji coba ujian nasional untuk mempersiapkan siswa kelas 6 menghadapi ujian sesungguhnya.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">
+                        <span class="day">20</span>
+                        <span class="month">FEB</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Gathering Keluarga Besar Sekolah</h3>
+                        <p>Acara pertemuan siswa, guru, dan orang tua untuk mempererat silaturahmi dan membangun komunikasi yang baik.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">
+                        <span class="day">28</span>
+                        <span class="month">FEB</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Pengumuman Penerimaan Siswa Baru 2025/2026</h3>
+                        <p>Dibuka pendaftaran siswa baru untuk tahun ajaran 2025/2026 dengan kuota terbatas dan proses seleksi yang transparan.</p>
+                        <a href="penerimaan.html" class="read-more">Daftar Sekarang →</a>
+                    </div>
+                </div>
+
+                <div class="news-card">
+                    <div class="news-date">
+                        <span class="day">05</span>
+                        <span class="month">MAR</span>
+                    </div>
+                    <div class="news-content">
+                        <h3>Kunjungan Ke Perpustakaan Nasional</h3>
+                        <p>Kegiatan literasi siswa kelas 5 mengunjungi perpustakaan nasional untuk meningkatkan minat membaca dan pengetahuan umum.</p>
+                        <a href="#" class="read-more">Baca Selengkapnya →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Virtual Tour Section -->
+    <section class="virtual-tour">
+        <div class="container">
+            <h2 class="section-title">Virtual Tour Kampus</h2>
+            <p class="section-subtitle">Jelajahi fasilitas modern sekolah kami dari mana saja</p>
+            
+            <div class="tour-content">
+                <div class="tour-video">
+                    <iframe width="100%" height="500" src="https://www.youtube.com/embed/dQw4w9WgXcQ" frameborder="0" allowfullscreen></iframe>
+                </div>
+                <div class="tour-description">
+                    <h3>Kenali Sekolah Kami</h3>
+                    <p>Tonton video tur virtual kami dan lihat langsung fasilitas-fasilitas unggulan yang kami sediakan untuk mendukung proses belajar-mengajar yang optimal.</p>
+                    <ul class="tour-features">
+                        <li><i class="fas fa-check"></i> Ruang Kelas Modern & Berstandar Internasional</li>
+                        <li><i class="fas fa-check"></i> Laboratorium Komputer dengan Peralatan Terbaru</li>
+                        <li><i class="fas fa-check"></i> Perpustakaan Digital Dengan Koleksi Lengkap</li>
+                        <li><i class="fas fa-check"></i> Lapangan Olahraga & Fasilitas Kesehatan</li>
+                        <li><i class="fas fa-check"></i> Kantin Sehat & Area Istirahat Nyaman</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Staff & Teachers Section -->
+    <section class="staff">
+        <div class="container">
+            <h2 class="section-title">Tim Pendidik Kami</h2>
+            <p class="section-subtitle">Guru dan staf profesional yang siap mendukung pembelajaran siswa</p>
+            
+            <div class="staff-grid">
+                <div class="staff-card">
+                    <img src="images/placeholder.jpg" alt="Kepala Sekolah">
+                    <div class="staff-info">
+                        <h3>Dr. Budi Hartono, S.Pd., M.Pd</h3>
+                        <p class="position">Kepala Sekolah</p>
+                        <p class="bio">Berpengalaman lebih dari 25 tahun di bidang pendidikan dan manajemen sekolah.</p>
+                        <div class="staff-social">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="staff-card">
+                    <img src="images/placeholder.jpg" alt="Guru Matematika">
+                    <div class="staff-info">
+                        <h3>Ibu Susi Suryani, S.Pd</h3>
+                        <p class="position">Guru Matematika</p>
+                        <p class="bio">Spesialis pembelajaran matematika dengan metode inovatif dan interaktif.</p>
+                        <div class="staff-social">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="staff-card">
+                    <img src="images/placeholder.jpg" alt="Guru Bahasa Indonesia">
+                    <div class="staff-info">
+                        <h3>Bapak Hari Santoso, S.Pd</h3>
+                        <p class="position">Guru Bahasa Indonesia</p>
+                        <p class="bio">Ahli literasi dengan pengalaman 15 tahun mengajar di berbagai sekolah unggulan.</p>
+                        <div class="staff-social">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="staff-card">
+                    <img src="images/placeholder.jpg" alt="Guru IPA">
+                    <div class="staff-info">
+                        <h3>Ibu Maya Wijaya, S.Si</h3>
+                        <p class="position">Guru IPA</p>
+                        <p class="bio">Pengembang kurikulum STEM dengan sertifikasi internasional.</p>
+                        <div class="staff-social">
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portal & LMS Section -->
+    <section class="portal">
+        <div class="container">
+            <h2 class="section-title">Portal Siswa & Orang Tua</h2>
+            <p class="section-subtitle">Akses informasi akademik secara real-time</p>
+            
+            <div class="portal-grid">
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>Portal Nilai Siswa</h3>
+                    <p>Pantau nilai dan perkembangan akademik anak secara real-time melalui sistem online kami yang terintegrasi.</p>
+                    <a href="#" class="btn btn-outline">Akses Portal</a>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Learning Management System</h3>
+                    <p>Platform pembelajaran digital dengan materi interaktif, tugas online, dan forum diskusi untuk siswa.</p>
+                    <a href="#" class="btn btn-outline">Masuk LMS</a>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3>Jadwal & Absensi</h3>
+                    <p>Informasi lengkap tentang jadwal pelajaran, absensi, dan catatan keterlambatan siswa.</p>
+                    <a href="#" class="btn btn-outline">Lihat Jadwal</a>
+                </div>
+
+                <div class="portal-card">
+                    <div class="portal-icon">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <h3>Komunikasi Guru</h3>
+                    <p>Berkomunikasi langsung dengan guru dan wali kelas untuk diskusi perkembangan belajar anak.</p>
+                    <a href="#" class="btn btn-outline">Hubungi Guru</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Siap Bergabung dengan Kami?</h2>
+                <p>Daftar sekarang dan jadilah bagian dari keluarga besar SDN 268 untuk masa depan yang cerah!</p>
+                <a href="penerimaan.html" class="btn btn-large">Daftar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>SDN 268 adalah lembaga pendidikan yang berkomitmen memberikan pendidikan berkualitas untuk menghasilkan generasi penerus yang berkarakter dan berprestasi.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                        <li><a href="fasilitas.html">Fasilitas</a></li>
+                        <li><a href="penerimaan.html">Penerimaan</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Komp. Bumi Panyileukan G.15 No. 23, RT. 01/RW. 07, Kelurahan Cipadung Kidul, Kecamatan Panyileukan, Kota Bandung, Jawa Barat</p>
+                    <p><i class="fas fa-phone"></i> (022)-87882549</p>
+                    <p><i class="fas fa-envelope"></i> info@ sdn268panyileukan@gmail.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="color: white;">&copy; 2025 SDN 268 Panyileukan Kota Bandung. All rights reserved. | Privacy Policy | Terms of Service | <a href="admin.html" style="color: white; text-decoration: none; font-weight: 600;">Admin</a> | <a href="https://unforestallable-semicellulous-emmanuel.ngrok-free.dev" target="_blank" style="color: #4CAF50; text-decoration: none; font-weight: 600;">🌐 Akses Online</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/gallery-manager.js"></script>
+    <script src="js/realtime-sync.js"></script>
+    <script src="js/sqlite-db.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/cms.js"></script>
+    <script src="js/cms-db.js"></script>
+</body>
+</html>

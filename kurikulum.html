@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kurikulum - SDN 268 Panyileukan</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .curriculum-hero {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .curriculum-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .curriculum-overview {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid #ffc107;
+        }
+
+        .subjects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .subject-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-top: 3px solid #001f5c;
+        }
+
+        .subject-card h3 {
+            color: #001f5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .subject-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .subject-topics {
+            list-style: none;
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .subject-topics li {
+            padding: 0.3rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .subject-topics li::before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: #ffc107;
+            font-weight: bold;
+        }
+
+        .extracurricular-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .extracurricular-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .extracurricular-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .extracurricular-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .extracurricular-item h4 {
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .extracurricular-item p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 0.85rem;
+            margin: 0;
+        }
+
+        .learning-approach {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .approach-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        .approach-icon {
+            font-size: 2rem;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .approach-card h4 {
+            color: #001f5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .approach-card p {
+            color: #666;
+            font-size: 0.9rem;
+            margin: 0;
+        }
+    </style>
+</head>
+<body data-page="kurikulum">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/logo 268 Panyileukan2.png" alt="Logo SDN 268 Panyileukan" class="logo-img">
+                    <h1>SDN 268 Panyileukan</h1>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="profil.html" class="nav-link">Profil</a></li>
+                    <li><a href="kurikulum.html" class="nav-link active">Kurikulum</a></li>
+                    <li><a href="penerimaan.html" class="nav-link">Penerimaan</a></li>
+                    <li><a href="fasilitas.html" class="nav-link">Fasilitas</a></li>
+                    <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Curriculum Hero -->
+    <div class="curriculum-hero">
+        <div class="container">
+            <h1>Kurikulum Pembelajaran</h1>
+            <p style="color: white;">Kurikulum terintegrasi yang menggabungkan standar nasional dengan praktik internasional</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Overview -->
+        <section>
+            <div class="curriculum-overview">
+                <h2 style="color: #001f5c; margin-top: 0;">Pendekatan Kurikulum</h2>
+                <p style="margin: 1rem 0 0 0;">SDN 268 mengimplementasikan Kurikulum Merdeka yang fokus pada pengembangan profil pelajar Pancasila. Kami mengintegrasikan pembelajaran akademik dengan keterampilan hidup yang relevan dengan perkembangan zaman, termasuk literasi digital, kreativitas, dan pemecahan masalah.</p>
+            </div>
+        </section>
+
+        <!-- Mata Pelajaran -->
+        <section>
+            <h2 class="section-title">Mata Pelajaran Utama</h2>
+            <div class="subjects-grid">
+                <div class="subject-card">
+                    <h3><i class="fas fa-book"></i> Bahasa Indonesia</h3>
+                    <p>Mengembangkan kemampuan berbahasa, literasi, dan apresiasi budaya lokal</p>
+                    <ul class="subject-topics">
+                        <li>Membaca dan memahami teks</li>
+                        <li>Menulis kreatif dan akademik</li>
+                        <li>Berbicara dan presentasi</li>
+                        <li>Sastra dan budaya</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-calculator"></i> Matematika</h3>
+                    <p>Membangun pemahaman konsep dan kemampuan problem solving</p>
+                    <ul class="subject-topics">
+                        <li>Bilangan dan operasi</li>
+                        <li>Geometri dan pengukuran</li>
+                        <li>Aljabar dasar</li>
+                        <li>Data dan statistik</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-flask"></i> Ilmu Pengetahuan Alam</h3>
+                    <p>Eksplorasi sains melalui praktik dan pengamatan langsung</p>
+                    <ul class="subject-topics">
+                        <li>Biologi dan ekologi</li>
+                        <li>Fisika dan energi</li>
+                        <li>Kimia dasar</li>
+                        <li>Eksperimen laboratorium</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-globe"></i> Ilmu Pengetahuan Sosial</h3>
+                    <p>Pemahaman tentang masyarakat, budaya, dan sejarah</p>
+                    <ul class="subject-topics">
+                        <li>Geografi dan lingkungan</li>
+                        <li>Sejarah nasional dan dunia</li>
+                        <li>Kewarganegaraan</li>
+                        <li>Ekonomi dan perdagangan</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-language"></i> Bahasa Inggris</h3>
+                    <p>Komunikasi dalam bahasa Inggris yang efektif dan percaya diri</p>
+                    <ul class="subject-topics">
+                        <li>Listening dan speaking</li>
+                        <li>Reading dan writing</li>
+                        <li>Grammar dan vocabulary</li>
+                        <li>Persiapan ujian internasional</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-heart"></i> Pendidikan Jasmani</h3>
+                    <p>Pengembangan kesehatan dan keterampilan motorik</p>
+                    <ul class="subject-topics">
+                        <li>Olahraga tradisional</li>
+                        <li>Olahraga modern</li>
+                        <li>Kesehatan dan kebugaran</li>
+                        <li>Kerjasama tim</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-palette"></i> Seni dan Budaya</h3>
+                    <p>Eksplorasi kreativitas melalui seni visual dan performing arts</p>
+                    <ul class="subject-topics">
+                        <li>Seni rupa dan melukis</li>
+                        <li>Musik dan bernyanyi</li>
+                        <li>Tari tradisional</li>
+                        <li>Teater dan drama</li>
+                    </ul>
+                </div>
+
+                <div class="subject-card">
+                    <h3><i class="fas fa-hammer"></i> Teknologi dan Informatika</h3>
+                    <p>Literasi digital dan pemrograman dasar</p>
+                    <ul class="subject-topics">
+                        <li>Coding dan programming</li>
+                        <li>Robotika dasar</li>
+                        <li>Internet of Things (IoT)</li>
+                        <li>Desain grafis digital</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pendekatan Pembelajaran -->
+        <section>
+            <h2 class="section-title">Metode Pembelajaran</h2>
+            <div class="learning-approach">
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h4>Pembelajaran Kolaboratif</h4>
+                    <p>Siswa belajar dalam kelompok dengan fokus pada kerja sama dan diskusi</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h4>Problem-Based Learning</h4>
+                    <p>Pembelajaran berbasis masalah untuk mengembangkan critical thinking</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-flask-vial"></i>
+                    </div>
+                    <h4>Experiential Learning</h4>
+                    <p>Pembelajaran melalui pengalaman langsung dan praktik</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-laptop"></i>
+                    </div>
+                    <h4>Digital Learning</h4>
+                    <p>Penggunaan teknologi untuk meningkatkan interaktivitas pembelajaran</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-project-diagram"></i>
+                    </div>
+                    <h4>Project-Based Learning</h4>
+                    <p>Pembelajaran melalui proyek nyata yang relevan dengan kehidupan</p>
+                </div>
+
+                <div class="approach-card">
+                    <div class="approach-icon">
+                        <i class="fas fa-person-hiking"></i>
+                    </div>
+                    <h4>Outdoor Learning</h4>
+                    <p>Pembelajaran di luar kelas untuk koneksi dengan alam</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Ekstrakurikuler -->
+        <section>
+            <h2 class="section-title">Program Ekstrakurikuler</h2>
+            <p class="section-subtitle">Mengembangkan bakat dan minat di luar kelas</p>
+            
+            <div class="extracurricular-grid">
+                <div class="extracurricular-item">
+                    <div class="extracurricular-icon">
+                        <i class="fas fa-soccer-ball"></i>
+                    </div>
+                    <h4>Olahraga</h4>
+                    <p>Futsal, Bulu Tangkis, Basket, Renang, Atletik</p>
+                </div>
+
+                <div class="extracurricular-item">
+                    <div class="extracurricular-icon">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <h4>Seni & Musik</h4>
+                    <p>Paduan Suara, Orkestra, Tari, Seni Rupa</p>
+                </div>
+
+                <div class="extracurricular-item">
+                    <div class="extracurricular-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h4>Robotika</h4>
+                    <p>Robotika, Coding, IoT, Teknologi</p>
+                </div>
+
+                <div class="extracurricular-item">
+                    <div class="extracurricular-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h4>Akademik</h4>
+                    <p>Olimpiade Sains, Debate, Journalism</p>
+                </div>
+
+                <div class="extracurricular-item">
+                    <div class="extracurricular-icon">
+                        <i class="fas fa-leaf"></i>
+                    </div>
+                    <h4>Lingkungan</h4>
+                    <p>Pramuka, Pecinta Alam, Green Club</p>
+                </div>
+
+                <div class="extracurricular-item">
+                    <div class="extracurricular-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h4>Sosial</h4>
+                    <p>PMR, Pengabdian Masyarakat, Rohis</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Assessment -->
+        <section style="background: #f8f9fa; padding: 2rem; border-radius: 10px; margin: 2rem 0;">
+            <h2 style="color: #001f5c; margin-top: 0;">Sistem Penilaian</h2>
+            <p>Kami menggunakan sistem penilaian komprehensif yang mencakup:</p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin-top: 1.5rem;">
+                <div>
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;"><i class="fas fa-pencil-alt"></i> Penilaian Formatif</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #666;">Tes harian, tugas, dan kuis untuk mengukur pemahaman siswa secara berkelanjutan</p>
+                </div>
+                <div>
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;"><i class="fas fa-chart-bar"></i> Penilaian Sumatif</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #666;">Ujian semester dan ulangan harian untuk mengukur capaian pembelajaran</p>
+                </div>
+                <div>
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;"><i class="fas fa-star"></i> Penilaian Karakter</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #666;">Penilaian sikap dan perilaku yang mencerminkan nilai-nilai Pancasila</p>
+                </div>
+                <div>
+                    <h4 style="color: #001f5c; margin-bottom: 0.5rem;"><i class="fas fa-trophy"></i> Portfolio</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #666;">Kumpulan karya siswa yang menunjukkan perkembangan dan prestasi</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="cta" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Ingin Tahu Lebih Detail?</h2>
+                <p>Hubungi kami untuk mendapatkan informasi lengkap tentang kurikulum dan program pembelajaran!</p>
+                <a href="kontak.html" class="btn btn-large" style="background-color: #ffc107; color: #001f5c;">Hubungi Kami</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>SDN 268 adalah lembaga pendidikan yang berkomitmen memberikan pendidikan berkualitas untuk menghasilkan generasi penerus yang berkarakter dan berprestasi.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                        <li><a href="fasilitas.html">Fasilitas</a></li>
+                        <li><a href="penerimaan.html">Penerimaan</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Komp. Bumi Panyileukan G.15 No. 23, RT. 01/RW. 07, Kelurahan Cipadung Kidul, Kecamatan Panyileukan, Kota Bandung, Jawa Barat</p>
+                    <p><i class="fas fa-phone"></i> (022)-87882549</p>
+                    <p><i class="fas fa-envelope"></i> info@ sdn268panyileukan@gmail.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="color: white;">&copy; 2025 SDN 268 Panyileukan Kota Bandung. All rights reserved. | Privacy Policy | Terms of Service | <a href="admin.html" style="color: white; text-decoration: none; font-weight: 600;">Admin</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cms.js\"></script>
+    <script src="js/cms-db.js"></script>
+</body>
+</html>

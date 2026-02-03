@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil - SDN 268 Panyileukan</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .profile-hero {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 4rem 0;
+            margin-bottom: 3rem;
+        }
+
+        .profile-hero h1 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .mission-vision {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .mission-card, .vision-card {
+            background: #f8f9fa;
+            padding: 2rem;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .mission-card h3, .vision-card h3 {
+            color: #001f5c;
+            margin-bottom: 1rem;
+        }
+
+        .history {
+            background: white;
+            padding: 2rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .history h2 {
+            color: #001f5c;
+            margin-bottom: 1.5rem;
+        }
+
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 30px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #ffc107;
+        }
+
+        .timeline-dot {
+            width: 60px;
+            height: 60px;
+            background: #ffc107;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #001f5c;
+            font-weight: bold;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .timeline-content {
+            flex: 1;
+            padding-top: 0.5rem;
+        }
+
+        .timeline-content h4 {
+            color: #001f5c;
+            margin-bottom: 0.5rem;
+        }
+
+        .statistics {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #ffc107;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+        }
+    </style>
+</head>
+<body data-page="profil">
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <img src="images/logo 268 Panyileukan2.png" alt="Logo SDN 268 Panyileukan" class="logo-img">
+                    <h1>SDN 268 Panyileukan</h1>
+                </div>
+                <button class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="profil.html" class="nav-link active">Profil</a></li>
+                    <li><a href="kurikulum.html" class="nav-link">Kurikulum</a></li>
+                    <li><a href="penerimaan.html" class="nav-link">Penerimaan</a></li>
+                    <li><a href="fasilitas.html" class="nav-link">Fasilitas</a></li>
+                    <li><a href="kontak.html" class="nav-link">Kontak</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile Hero Section -->
+    <div class="profile-hero">
+        <div class="container">
+            <h1>Profil Sekolah</h1>
+            <p style="color: white;">Mengenal SDN 268 Panyileukan Kota Bandung lebih dekat - lembaga pendidikan berkualitas untuk masa depan cerah</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Sambutan Kepala Sekolah -->
+        <section class="principal-greeting" style="background-color: #f8f9fa; padding: 2rem; border-radius: 10px; margin-bottom: 2rem; border-left: 5px solid #001f5c;">
+            <div style="display: flex; gap: 2rem; align-items: flex-start;">
+                <!-- Kartu Foto Kepala Sekolah -->
+                <div style="flex: 0 0 280px;">
+                    <div style="background-color: white; border-radius: 12px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,31,92,0.15); transition: transform 0.3s ease, box-shadow 0.3s ease;">
+                        <!-- Frame Foto -->
+                        <div style="width: 100%; height: 350px; background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden;">
+                            <img src="images/profil_ks.jpeg" alt="Foto Maria Rosa, S.Pd., M.M." style="width: 100%; height: 100%; object-fit: cover;">
+                            <!-- Border Frame Dekoratif -->
+                            <div style="position: absolute; top: 8px; left: 8px; right: 8px; bottom: 8px; border: 2px solid rgba(255,255,255,0.3); pointer-events: none; border-radius: 4px;"></div>
+                        </div>
+                        
+                        <!-- Kartu Informasi -->
+                        <div style="padding: 1.5rem; background-color: white; border-top: 3px solid #001f5c;">
+                            <h3 style="margin: 0; font-size: 1.1rem; color: #001f5c; font-weight: 700;">Maria Rosa, S.Pd., M.M.</h3>
+                            <p style="margin: 0.5rem 0 0 0; color: #666; font-size: 0.9rem; font-weight: 500;">Kepala Sekolah</p>
+                            <div style="margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #e0e0e0;">
+                                <p style="margin: 0; font-size: 0.85rem; color: #999;">SDN 268 Panyileukan Kota Bandung</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Konten Sambutan -->
+                <div style="flex: 1;">
+                    <h2 style="color: #001f5c; margin-top: 0;">Sambutan Kepala Sekolah</h2>
+                    <p style="font-style: italic; line-height: 1.8;">
+                        <strong>Assalamualaikum wrwb</strong>
+                    </p>
+                    <p style="line-height: 1.8;">
+                        Puji syukur kehadirat Allah SWT yang telah memberikan rahmat dan karunia-Nya sehingga SDN 268 Panyileukan Kota Bandung dapat terus berkembang dan memberikan yang terbaik untuk pendidikan generasi muda. Kami percaya bahwa setiap siswa memiliki potensi unik yang perlu dikembangkan secara optimal melalui pembelajaran yang berkualitas, inovatif, dan humanis.
+                    </p>
+                    <p style="line-height: 1.8;">
+                        Sebagai kepala sekolah, saya berkomitmen untuk terus meningkatkan kualitas layanan pendidikan dengan didukung oleh tim pendidik profesional, fasilitas memadai, dan kemitraan yang kuat dengan orang tua serta masyarakat. Kami yakin bahwa kolaborasi erat antara sekolah, keluarga, dan masyarakat adalah kunci kesuksesan pendidikan anak-anak kita.
+                    </p>
+                    <p style="line-height: 1.8;">
+                        Terima kasih telah mempercayakan pendidikan buah hati Anda kepada kami. Mari bersama-sama membangun masa depan yang cerah untuk generasi penerus bangsa.
+                    </p>
+                    <p style="font-style: italic; line-height: 1.8;">
+                        <strong>Wassalamualaikum wrwb</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Tentang Kami -->
+        <section class="history">
+            <h2>Tentang Kami</h2>
+            <p>SDN 268 Panyileukan Kota Bandung adalah sebuah lembaga pendidikan dasar yang berkomitmen untuk memberikan pendidikan berkualitas tinggi kepada generasi muda Indonesia. Dengan dukungan tim pendidik profesional dan fasilitas modern, kami mempersiapkan siswa tidak hanya untuk sukses akademis tetapi juga untuk menjadi individu yang berkarakter kuat dan memiliki kepedulian sosial.</p>
+            <p>Sejak didirikan, kami telah berkontribusi nyata dalam menghasilkan lulusan-lulusan yang berhasil di jenjang pendidikan lebih tinggi dan menjadi aset berharga bagi masyarakat.</p>
+        </section>
+
+        <!-- Mission & Vision -->
+        <div class="mission-vision">
+            <div class="mission-card">
+                <h3><i class="fas fa-target"></i> Misi Kami</h3>
+                <p>Menyelenggarakan pendidikan yang berkualitas dan berkarakter untuk menciptakan generasi penerus bangsa yang cerdas, berakhlak mulia, dan siap menghadapi tantangan masa depan.</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>Memberikan pembelajaran yang inovatif dan relevan</li>
+                    <li>Mengembangkan karakter dan kepribadian siswa</li>
+                    <li>Membangun kerjasama dengan orang tua dan masyarakat</li>
+                    <li>Meningkatkan kompetensi profesional pendidik</li>
+                </ul>
+            </div>
+
+            <div class="vision-card">
+                <h3><i class="fas fa-eye"></i> Visi Kami</h3>
+                <p>Menjadi lembaga pendidikan unggulan yang menghasilkan generasi yang berpengetahuan luas, berkarakter kuat, mandiri, dan mampu berkontribusi positif bagi kemajuan bangsa dan negara.</p>
+                <ul style="margin-top: 1rem; padding-left: 1.5rem;">
+                    <li>Unggul dalam akademik dan karakter</li>
+                    <li>Inovatif dalam pembelajaran</li>
+                    <li>Responsif terhadap perkembangan zaman</li>
+                    <li>Inklusif dan berkeadilan</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Sejarah & Perkembangan -->
+        <section class="history">
+            <h2>Sejarah dan Perkembangan</h2>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot">1995</div>
+                    <div class="timeline-content">
+                        <h4>Pendirian Sekolah</h4>
+                        <p>SDN 268 Panyileukan Kota Bandung didirikan dengan tujuan memberikan pendidikan dasar berkualitas kepada anak-anak di wilayah tersebut.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2005</div>
+                    <div class="timeline-content">
+                        <h4>Akreditasi A</h4>
+                        <p>Sekolah berhasil mendapatkan akreditasi A dari Badan Akreditasi Nasional Sekolah/Madrasah.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2015</div>
+                    <div class="timeline-content">
+                        <h4>Modernisasi Fasilitas</h4>
+                        <p>Dilakukan renovasi besar-besaran dan penambahan fasilitas modern termasuk lab komputer dan perpustakaan digital.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2020</div>
+                    <div class="timeline-content">
+                        <h4>Transformasi Digital</h4>
+                        <p>Mengintegrasikan pembelajaran digital dan sistem manajemen online untuk meningkatkan efisiensi pembelajaran.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-dot">2024</div>
+                    <div class="timeline-content">
+                        <h4>Sekolah Unggulan</h4>
+                        <p>Diakui sebagai sekolah unggulan dengan prestasi akademik dan non-akademik yang luar biasa.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistik -->
+        <section>
+            <h2 class="section-title">Statistik Sekolah</h2>
+            <div class="statistics">
+                <div class="stat-card">
+                    <div class="stat-number">500+</div>
+                    <div class="stat-label">Jumlah Siswa</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">45</div>
+                    <div class="stat-label">Guru Bersertifikat</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25</div>
+                    <div class="stat-label">Tahun Berdiri</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Tingkat Kelulusan</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Nilai-Nilai Inti -->
+        <section class="history" style="margin-top: 3rem;">
+            <h2>Nilai-Nilai Inti Kami</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-top: 2rem;">
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #ffc107; margin-bottom: 0.5rem;"><i class="fas fa-book"></i></div>
+                    <h4 style="color: #001f5c;">Pendidikan Berkualitas</h4>
+                    <p>Komitmen untuk selalu memberikan pembelajaran terbaik</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #ffc107; margin-bottom: 0.5rem;"><i class="fas fa-heart"></i></div>
+                    <h4 style="color: #001f5c;">Karakter Mulia</h4>
+                    <p>Mengembangkan akhlak dan kepribadian yang baik</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #ffc107; margin-bottom: 0.5rem;"><i class="fas fa-handshake"></i></div>
+                    <h4 style="color: #001f5c;">Kolaborasi</h4>
+                    <p>Bekerja sama dengan semua pihak untuk kesuksesan bersama</p>
+                </div>
+                <div style="text-align: center;">
+                    <div style="font-size: 2.5rem; color: #ffc107; margin-bottom: 0.5rem;"><i class="fas fa-lightbulb"></i></div>
+                    <h4 style="color: #001f5c;">Inovasi</h4>
+                    <p>Terus berinovasi dalam metode dan fasilitas pembelajaran</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- CTA Section -->
+    <section class="cta" style="margin-top: 3rem;">
+        <div class="container">
+            <div class="cta-content">
+                <h2>Tertarik Bergabung?</h2>
+                <p>Jadilah bagian dari keluarga SDN 268 Panyileukan Kota Bandung dan rasakan pengalaman pendidikan terbaik!</p>
+                <a href="penerimaan.html" class="btn btn-large" style="background-color: #ffc107; color: #001f5c;">Daftar Sekarang</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Tentang Kami</h3>
+                    <p>SDN 268 Panyileukan Kota Bandung adalah lembaga pendidikan yang berkomitmen memberikan pendidikan berkualitas untuk menghasilkan generasi penerus yang berkarakter dan berprestasi.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="profil.html">Profil</a></li>
+                        <li><a href="fasilitas.html">Fasilitas</a></li>
+                        <li><a href="penerimaan.html">Penerimaan</a></li>
+                        <li><a href="kontak.html">Kontak</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Hubungi Kami</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Komp. Bumi Panyileukan G.15 No. 23, RT. 01/RW. 07, Kelurahan Cipadung Kidul, Kecamatan Panyileukan, Kota Bandung, Jawa Barat</p>
+                    <p><i class="fas fa-phone"></i> (022)-87882549</p>
+                    <p><i class="fas fa-envelope"></i> info@ sdn268panyileukan@gmail.com</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Ikuti Kami</h3>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p style="color: white;">&copy; 2025 SDN 268 Panyileukan Kota Bandung. All rights reserved. | Privacy Policy | Terms of Service | <a href="admin.html" style="color: white; text-decoration: none; font-weight: 600;">Admin</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+    <script src="js/cms.js"></script>
+    <script src="js/cms-db.js"></script>
+</body>
+</html>

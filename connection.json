@@ -1,0 +1,24 @@
+{
+  "type": "Compass Connections",
+  "version": {
+    "$numberInt": "1"
+  },
+  "connections": [
+    {
+      "id": "ebaeb301-ff89-41a8-b42e-339f68c36b0f",
+      "lastUsed": {
+        "$date": {
+          "$numberLong": "1769659028499"
+        }
+      },
+      "favorite": {
+        "name": "web268.p0j3qaz.mongodb.net"
+      },
+      "savedConnectionType": "favorite",
+      "connectionOptions": {
+        "connectionString": "mongodb+srv://cepikunaefi32_db_user@web268.p0j3qaz.mongodb.net/",
+        "oidc": {}
+      }
+    }
+  ]
+}

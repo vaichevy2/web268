@@ -1,0 +1,7 @@
+"const testMutation = { studentName: 'Test Student', uploadedFiles: [ { type: 'kartu_keluarga', webViewLink: 'https://drive.google.com/file/d/test1/view' }, { type: 'akte_kelahiran', webViewLink: 'https://drive.google.com/file/d/test2/view' } ] };"  
+"const kartuKeluargaFile = testMutation.uploadedFiles?.find(f => f.type === 'kartu_keluarga');"  
+"const akteKelahiranFile = testMutation.uploadedFiles?.find(f => f.type === 'akte_kelahiran');"  
+"console.log('Kartu Keluarga file found:', !!kartuKeluargaFile);"  
+"console.log('Akte Kelahiran file found:', !!akteKelahiranFile);"  
+"console.log('Kartu Keluarga link:', kartuKeluargaFile?.webViewLink);"  
+"console.log('Akte Kelahiran link:', akteKelahiranFile?.webViewLink);"  

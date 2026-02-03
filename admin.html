@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - SDN 268 Panyileukan Kota Bandung</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .login-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(0, 31, 92, 0.3);
+            width: 100%;
+            max-width: 400px;
+            padding: 2rem;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .login-header img {
+            height: 60px;
+            width: auto;
+            margin-bottom: 1rem;
+        }
+
+        .login-header h1 {
+            color: #001f5c;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .login-header p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"],
+        input[type="password"] {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        input[type="text"]:focus,
+        input[type="password"]:focus {
+            outline: none;
+            border-color: #001f5c;
+            box-shadow: 0 0 0 3px rgba(0, 31, 92, 0.1);
+        }
+
+        .login-btn {
+            width: 100%;
+            padding: 0.85rem;
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(0, 31, 92, 0.4);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .error-message {
+            background-color: #fee;
+            border: 1px solid #fcc;
+            color: #c33;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .success-message {
+            background-color: #efe;
+            border: 1px solid #cfc;
+            color: #3c3;
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            display: none;
+            font-size: 0.9rem;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            margin-top: 1rem;
+        }
+
+        .remember-me input {
+            margin-right: 0.5rem;
+            width: auto;
+            cursor: pointer;
+        }
+
+        .remember-me label {
+            margin-bottom: 0;
+            font-weight: 500;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .login-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #e0e0e0;
+            font-size: 0.85rem;
+            color: #666;
+        }
+
+        .login-footer a {
+            color: #001f5c;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .login-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .loader {
+            display: none;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 3px solid white;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .back-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar Simple -->
+    <nav style="background: linear-gradient(135deg, #001f5c 0%, #003d99 100%); padding: 1rem; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 0 1rem;">
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <img src="images/logo 268 Panyileukan2.png" alt="Logo" style="height: 40px; width: auto;">
+                <h2 style="color: white; margin: 0; font-size: 1.2rem;">Admin Panel</h2>
+            </div>
+            <div style="display: flex; gap: 1rem;">
+                <a href="index.html" style="color: white; text-decoration: none; padding: 0.5rem 1rem; background: rgba(255,255,255,0.2); border-radius: 6px; transition: all 0.3s ease; font-weight: 600;" onmouseover="this.style.background='rgba(255,255,255,0.3)'" onmouseout="this.style.background='rgba(255,255,255,0.2)'">
+                    <i class="fas fa-globe"></i> Website
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div style="position: absolute; top: 20px; left: 20px;"></div>
+
+    <div class="login-container">
+        <div class="login-header">
+            <img src="images/logo 268 Panyileukan2.png" alt="Logo SDN 268">
+            <h1>Admin Panel</h1>
+            <p>SDN 268 Panyileukan Kota Bandung</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+        <div class="success-message" id="successMessage"></div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input 
+                    type="text" 
+                    id="username" 
+                    name="username" 
+                    placeholder="Masukkan username" 
+                    required
+                    autocomplete="username"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    placeholder="Masukkan password" 
+                    required
+                    autocomplete="current-password"
+                >
+            </div>
+
+            <div class="remember-me">
+                <input type="checkbox" id="rememberMe" name="rememberMe">
+                <label for="rememberMe">Ingat saya</label>
+            </div>
+
+            <button type="submit" class="login-btn" id="loginBtn">
+                <span class="loader" id="loader"></span>
+                <span id="btnText">Masuk</span>
+            </button>
+        </form>
+
+        <div class="login-footer">
+            <p>Hubungi admin jika lupa password</p>
+            <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #ddd;">
+                <a href="index.html" style="display: inline-block; padding: 0.5rem 1rem; background-color: #f0f0f0; color: #001f5c; text-decoration: none; border-radius: 6px; font-weight: 600; transition: all 0.3s ease;" onmouseover="this.style.backgroundColor='#e0e0e0'" onmouseout="this.style.backgroundColor='#f0f0f0'">
+                    ← Kembali ke Website
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Credentials (dalam praktik production, gunakan backend authentication)
+        const ADMIN_USERNAME = 'vaichevy';
+        const ADMIN_PASSWORD = 'Cepi1978';
+
+        const loginForm = document.getElementById('loginForm');
+        const usernameInput = document.getElementById('username');
+        const passwordInput = document.getElementById('password');
+        const rememberMeCheckbox = document.getElementById('rememberMe');
+        const errorMessage = document.getElementById('errorMessage');
+        const successMessage = document.getElementById('successMessage');
+        const loginBtn = document.getElementById('loginBtn');
+        const loader = document.getElementById('loader');
+        const btnText = document.getElementById('btnText');
+
+        // Load saved username jika "Ingat saya" dicentang
+        window.addEventListener('DOMContentLoaded', () => {
+            const savedUsername = localStorage.getItem('adminUsername');
+            const rememberMe = localStorage.getItem('adminRememberMe');
+
+            if (rememberMe === 'true' && savedUsername) {
+                usernameInput.value = savedUsername;
+                rememberMeCheckbox.checked = true;
+                usernameInput.focus();
+            }
+
+            // Check if already logged in
+            if (sessionStorage.getItem('adminLoggedIn') === 'true') {
+                window.location.href = 'dashboard.html';
+            }
+        });
+
+        loginForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            handleLogin();
+        });
+
+        function handleLogin() {
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value;
+
+            // Clear messages
+            errorMessage.style.display = 'none';
+            successMessage.style.display = 'none';
+
+            // Validation
+            if (!username || !password) {
+                showError('Username dan password tidak boleh kosong!');
+                return;
+            }
+
+            // Show loading state
+            loginBtn.disabled = true;
+            loader.style.display = 'block';
+            btnText.textContent = 'Mengecek...';
+
+            // Simulate API call delay
+            setTimeout(() => {
+                // Verify credentials
+                if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+                    // Save remember me preference
+                    if (rememberMeCheckbox.checked) {
+                        localStorage.setItem('adminUsername', username);
+                        localStorage.setItem('adminRememberMe', 'true');
+                    } else {
+                        localStorage.removeItem('adminUsername');
+                        localStorage.removeItem('adminRememberMe');
+                    }
+
+                    // Set session
+                    sessionStorage.setItem('adminLoggedIn', 'true');
+                    sessionStorage.setItem('adminUsername', username);
+                    sessionStorage.setItem('loginTime', new Date().toISOString());
+
+                    showSuccess('Login berhasil! Mengarahkan ke dashboard...');
+                    
+                    setTimeout(() => {
+                        window.location.href = 'dashboard.html';
+                    }, 1500);
+                } else {
+                    showError('Username atau password salah!');
+                    loginBtn.disabled = false;
+                    loader.style.display = 'none';
+                    btnText.textContent = 'Masuk';
+                    passwordInput.value = '';
+                    passwordInput.focus();
+                }
+            }, 1000);
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            // Also show alert as fallback in case div is not visible
+            alert('Error: ' + message);
+            loginBtn.disabled = false;
+            loader.style.display = 'none';
+            btnText.textContent = 'Masuk';
+        }
+
+        function showSuccess(message) {
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+        }
+
+        // Allow Enter key to submit
+        passwordInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleLogin();
+            }
+        });
+    </script>
+</body>
+</html>

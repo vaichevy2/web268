@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SDN 268 Panyileukan Kota Bandung</title>
+    <link rel="icon" type="image/png" href="images/logo 268 Panyileukan2.png">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .dashboard-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: linear-gradient(135deg, #001f5c 0%, #003d99 100%);
+            color: white;
+            padding: 2rem 0;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+            box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .sidebar-header {
+            padding: 0 1.5rem;
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-header img {
+            height: 40px;
+            width: auto;
+        }
+
+        .sidebar-header h2 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin: 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem 1.5rem;
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background-color: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-left-color: #ffc107;
+        }
+
+        .sidebar-nav i {
+            width: 20px;
+            text-align: center;
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-left: 260px;
+            flex: 1;
+            padding: 2rem;
+        }
+
+        .header {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            color: #001f5c;
+            font-size: 1.8rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-info .username {
+            font-weight: 600;
+            color: #333;
+        }
+
+        .logout-btn {
+            padding: 0.5rem 1.5rem;
+            background-color: #dc3545;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .logout-btn:hover {
+            background-color: #c82333;
+        }
+
+        /* Cards */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            color: #001f5c;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #001f5c;
+            margin: 0.5rem 0;
+        }
+
+        .card-label {
+            font-size: 0.9rem;
+            color: #999;
+        }
+
+        /* Content Section */
+        .content-section {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .section-title {
+            color: #001f5c;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.7rem 1.5rem;
+            background-color: #001f5c;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn:hover {
+            background-color: #003d99;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+
+        .info-box {
+            padding: 1.5rem;
+            background-color: #f8f9fa;
+            border-left: 4px solid #001f5c;
+            border-radius: 4px;
+        }
+
+        .info-label {
+            font-size: 0.85rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .info-value {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .sidebar-nav {
+                display: flex;
+                flex-wrap: wrap;
+            }
+
+            .sidebar-nav a {
+                flex: 1;
+                min-width: 150px;
+            }
+
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <img src="images/logo 268 Panyileukan2.png" alt="Logo">
+                <h2>Admin</h2>
+            </div>
+
+            <nav class="sidebar-nav">
+                <li><a href="#dashboard" class="nav-link active" data-section="dashboard"><i class="fas fa-chart-line"></i> Dashboard</a></li>
+                <li><a href="#website" class="nav-link" data-section="website"><i class="fas fa-globe"></i> Konten Website</a></li>
+                <li><a href="#berita" class="nav-link" data-section="berita"><i class="fas fa-newspaper"></i> Berita & Acara</a></li>
+                <li><a href="#staff" class="nav-link" data-section="staff"><i class="fas fa-users"></i> Data Staff</a></li>
+                <li><a href="#galeri" class="nav-link" data-section="galeri"><i class="fas fa-images"></i> Galeri</a></li>
+                <li><a href="#pengaturan" class="nav-link" data-section="pengaturan"><i class="fas fa-cog"></i> Pengaturan</a></li>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <div class="header">
+                <div>
+                    <h1>Admin Dashboard</h1>
+                    <p style="color: #666; margin-top: 0.5rem;">SDN 268 Panyileukan Kota Bandung</p>
+                </div>
+                <div class="user-info">
+                    <div>
+                        <div class="username" id="adminUsername"></div>
+                        <div style="font-size: 0.85rem; color: #999;">Administrator</div>
+                    </div>
+                    <button class="logout-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard-section">
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Total Pengunjung</div>
+                            <i class="fas fa-eye card-icon"></i>
+                        </div>
+                        <div class="card-value">1,234</div>
+                        <div class="card-label">Bulan ini</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Formulir Pendaftaran</div>
+                            <i class="fas fa-file-alt card-icon"></i>
+                        </div>
+                        <div class="card-value">45</div>
+                        <div class="card-label">Menunggu review</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Konten Website</div>
+                            <i class="fas fa-file-lines card-icon"></i>
+                        </div>
+                        <div class="card-value">6</div>
+                        <div class="card-label">Halaman aktif</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-header">
+                            <div class="card-title">Galeri Foto</div>
+                            <i class="fas fa-image card-icon"></i>
+                        </div>
+                        <div class="card-value">128</div>
+                        <div class="card-label">Total foto</div>
+                    </div>
+                </div>
+
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-info-circle"></i>
+                        Informasi Selamat Datang
+                    </h2>
+                    <p>Selamat datang di Admin Dashboard SDN 268 Panyileukan Kota Bandung. Panel ini dirancang untuk memudahkan pengelolaan konten website sekolah.</p>
+                    
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Login Terakhir</div>
+                            <div class="info-value" id="lastLoginInfo">-</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Nama Admin</div>
+                            <div class="info-value" id="adminNameInfo">Administrator</div>
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Status</div>
+                            <div class="info-value" style="color: #28a745;">✓ Aktif</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Website Content Section -->
+            <section id="website-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-globe"></i>
+                        Kelola Konten Website
+                    </h2>
+                    <p>Kelola dan edit konten dari setiap halaman website sekolah.</p>
+                    
+                    <div style="margin-top: 1.5rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                        <button class="btn" onclick="switchEditor('index')"><i class="fas fa-edit"></i> Edit Halaman Home</button>
+                        <button class="btn" onclick="switchEditor('profil')"><i class="fas fa-edit"></i> Edit Halaman Profil</button>
+                        <button class="btn" onclick="switchEditor('kurikulum')"><i class="fas fa-edit"></i> Edit Halaman Kurikulum</button>
+                        <button class="btn" onclick="switchEditor('penerimaan')"><i class="fas fa-edit"></i> Edit Halaman Penerimaan</button>
+                        <button class="btn" onclick="switchEditor('fasilitas')"><i class="fas fa-edit"></i> Edit Halaman Fasilitas</button>
+                        <button class="btn" onclick="switchEditor('kontak')"><i class="fas fa-edit"></i> Edit Halaman Kontak</button>
+                    </div>
+
+                    <!-- Editor Container -->
+                    <div id="editor-container" style="display: none; margin-top: 2rem; padding: 2rem; background: white; border-radius: 8px; border: 1px solid #ddd;">
+                        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+                            <h3 id="editor-title" style="margin: 0;"></h3>
+                            <button class="btn btn-secondary" onclick="closeEditor()"><i class="fas fa-times"></i> Tutup</button>
+                        </div>
+                        <form id="editor-form" onsubmit="savePageContent(event);">
+                            <div id="editor-fields"></div>
+                            <div style="margin-top: 1.5rem; display: flex; gap: 1rem;">
+                                <button type="submit" class="btn"><i class="fas fa-save"></i> Simpan Perubahan</button>
+                                <button type="button" class="btn btn-secondary" onclick="previewPageContent()"><i class="fas fa-eye"></i> Pratinjau</button>
+                                <button type="button" class="btn btn-secondary" onclick="resetPageEditor()"><i class="fas fa-redo"></i> Atur Ulang</button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Statistics -->
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <h3 style="margin-top: 0;">Statistik Perubahan</h3>
+                        <div id="cms-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                            <div><strong>Total Edit:</strong> <span id="stat-edits">0</span></div>
+                            <div><strong>Halaman Diubah:</strong> <span id="stat-pages">0</span></div>
+                            <div><strong>Penyimpanan:</strong> <span id="stat-storage">Loading...</span></div>
+                        </div>
+
+                        <!-- Backup History -->
+                        <div style="margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #ddd;">
+                            <h4 style="margin-top: 0; margin-bottom: 1rem;">Riwayat Backup</h4>
+                            <div id="backup-history" style="background: white; border: 1px solid #ddd; border-radius: 4px; max-height: 200px; overflow-y: auto;">
+                                <p style="padding: 1rem; color: #999; text-align: center; margin: 0;">Loading backup history...</p>
+                            </div>
+                        </div>
+
+                        <div style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                            <button class="btn btn-secondary" onclick="exportBackup()" style="margin-top: 0;"><i class="fas fa-download"></i> Backup Data</button>
+                            <button class="btn btn-secondary" onclick="document.getElementById('importFile').click();" style="margin-top: 0;"><i class="fas fa-upload"></i> Restore Backup</button>
+                            <button class="btn btn-secondary" onclick="autoBackupToDb()" style="margin-top: 0;"><i class="fas fa-save"></i> Simpan ke DB</button>
+                            <button class="btn btn-secondary" onclick="showBackupHistory()" style="margin-top: 0;"><i class="fas fa-history"></i> Riwayat</button>
+                        </div>
+                        <input type="file" id="importFile" style="display: none;" accept=".json" onchange="importBackupFile(event)">
+                    </div>
+                </div>
+            </section>
+
+            <!-- Berita & Acara Section -->
+            <section id="berita-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-newspaper"></i>
+                        Kelola Berita & Acara
+                    </h2>
+                    <button class="btn" onclick="addNews()"><i class="fas fa-plus"></i> Tambah Berita</button>
+                    <button class="btn btn-secondary" onclick="viewNews()" style="margin-left: 0.5rem;"><i class="fas fa-list"></i> Lihat Daftar</button>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Fitur ini memungkinkan Anda menambahkan, mengedit, dan menghapus berita serta acara sekolah. Konten akan ditampilkan di halaman website.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Data Staff Section -->
+            <section id="staff-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-users"></i>
+                        Kelola Data Staff
+                    </h2>
+                    <button class="btn" onclick="addStaff()"><i class="fas fa-plus"></i> Tambah Staff</button>
+                    <button class="btn btn-secondary" onclick="viewStaff()" style="margin-left: 0.5rem;"><i class="fas fa-list"></i> Lihat Daftar</button>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Kelola informasi staff sekolah termasuk guru, kepala sekolah, dan pegawai lainnya.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Galeri Section -->
+            <section id="galeri-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-images"></i>
+                        Kelola Galeri Foto
+                    </h2>
+                    <button class="btn" onclick="uploadGallery()"><i class="fas fa-cloud-upload-alt"></i> Upload Foto</button>
+                    <button class="btn btn-secondary" onclick="viewGallery()" style="margin-left: 0.5rem;"><i class="fas fa-th"></i> Lihat Galeri</button>
+                    
+                    <div style="margin-top: 2rem; padding: 1.5rem; background-color: #f8f9fa; border-radius: 6px;">
+                        <p style="color: #666;">Upload dan kelola foto-foto sekolah untuk ditampilkan di galeri website.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pengaturan Section -->
+            <section id="pengaturan-section" style="display: none;">
+                <div class="content-section">
+                    <h2 class="section-title">
+                        <i class="fas fa-cog"></i>
+                        Pengaturan
+                    </h2>
+                    <div class="info-grid">
+                        <div class="info-box">
+                            <div class="info-label">Nama Sekolah</div>
+                            <input type="text" value="SDN 268 Panyileukan Kota Bandung" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">Email Sekolah</div>
+                            <input type="email" value="sdn268@bandung.sch.id" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                        <div class="info-box">
+                            <div class="info-label">No Telepon</div>
+                            <input type="tel" value="(022) 1234567" style="width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px;">
+                        </div>
+                    </div>
+                    <button class="btn" style="margin-top: 1.5rem;" onclick="saveSettings()"><i class="fas fa-save"></i> Simpan Pengaturan</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/cms.js"></script>
+    <script src="js/cms-db.js"></script>
+    <script>
+        // Current editing page
+        let currentEditingPage = null;
+
+        // Check if user is logged in
+        window.addEventListener('DOMContentLoaded', () => {
+            if (sessionStorage.getItem('adminLoggedIn') !== 'true') {
+                window.location.href = 'admin.html';
+            }
+
+            // Display admin username
+            const adminUsername = sessionStorage.getItem('adminUsername') || 'Administrator';
+            document.getElementById('adminUsername').textContent = adminUsername;
+            document.getElementById('adminNameInfo').textContent = adminUsername;
+
+            // Display last login info
+            const loginTime = sessionStorage.getItem('loginTime');
+            if (loginTime) {
+                const date = new Date(loginTime);
+                document.getElementById('lastLoginInfo').textContent = date.toLocaleString('id-ID');
+            }
+
+            // Update CMS statistics
+            updateCMSStats();
+            
+            // Load backup history
+            showBackupHistory();
+        });
+
+        // Navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                
+                // Remove active class from all links
+                document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+                
+                // Add active class to clicked link
+                link.classList.add('active');
+                
+                // Hide all sections
+                document.querySelectorAll('main > section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show selected section
+                const section = link.getAttribute('data-section');
+                const selectedSection = document.getElementById(`${section}-section`);
+                if (selectedSection) {
+                    selectedSection.style.display = 'block';
+                }
+            });
+        });
+
+        // CMS Functions
+        function switchEditor(page) {
+            currentEditingPage = page;
+            const pageName = CMS.PAGES[page]?.name || page;
+            
+            document.getElementById('editor-title').textContent = `Edit: ${pageName}`;
+            const fieldsContainer = document.getElementById('editor-fields');
+            fieldsContainer.innerHTML = '';
+
+            if (CMS.PAGES[page]) {
+                // Load content from CMS_DB
+                CMS_DB.getPageContent(page).then(pageContent => {
+                    CMS.PAGES[page].sections.forEach(section => {
+                        const label = formatSectionLabel(section);
+                        const currentContent = pageContent[section] || '';
+                        
+                        const fieldHTML = `
+                            <div style="margin-bottom: 1.5rem;">
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: #333;">
+                                    ${label}
+                                </label>
+                                <textarea 
+                                    name="${section}" 
+                                    style="width: 100%; min-height: 120px; padding: 0.75rem; border: 1px solid #ddd; border-radius: 4px; font-family: 'Segoe UI', sans-serif; resize: vertical;"
+                                    placeholder="Masukkan konten untuk ${label}"
+                                >${currentContent}</textarea>
+                            </div>
+                        `;
+                        fieldsContainer.innerHTML += fieldHTML;
+                    });
+                }).catch(error => {
+                    console.error('Error loading page content:', error);
+                    alert('Error loading content: ' + error.message);
+                });
+            }
+
+            document.getElementById('editor-container').style.display = 'block';
+            document.getElementById('editor-container').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function formatSectionLabel(section) {
+            const labels = {
+                heroTitle: 'Judul Hero',
+                heroSubtitle: 'Subjudul Hero',
+                missionText: 'Teks Misi',
+                visionText: 'Teks Visi',
+                introText: 'Teks Pengenalan',
+                programsDescription: 'Deskripsi Program',
+                requirementsText: 'Teks Persyaratan',
+                processText: 'Teks Proses',
+                facilitiesDescription: 'Deskripsi Fasilitas',
+                principalGreeting: 'Sambutan Kepala Sekolah',
+                contactInfo: 'Informasi Kontak'
+            };
+            return labels[section] || section;
+        }
+
+        function savePageContent(event) {
+            event.preventDefault();
+            
+            if (!currentEditingPage) return;
+
+            const formData = new FormData(document.getElementById('editor-form'));
+            const content = {};
+
+            for (const [key, value] of formData.entries()) {
+                content[key] = value;
+            }
+
+            // Use CMS_DB for persistent storage
+            CMS_DB.updatePageContent(currentEditingPage, content).then(() => {
+                alert('✓ Konten berhasil disimpan secara persisten!');
+                updateCMSStats();
+                closeEditor();
+            }).catch(error => {
+                console.error('Error saving content:', error);
+                alert('✗ Gagal menyimpan konten: ' + error.message);
+            });
+        }
+
+        function previewPageContent() {
+            if (!currentEditingPage) return;
+            
+            const pageName = CMS.PAGES[currentEditingPage]?.name || currentEditingPage;
+            alert(`Pratinjau konten ${pageName}\n\nBuka halaman di tab baru untuk melihat perubahan secara langsung.`);
+            window.open(currentEditingPage + '.html', '_blank');
+        }
+
+        function resetPageEditor() {
+            if (!currentEditingPage) return;
+            
+            if (confirm('Apakah Anda yakin ingin menghapus semua edit pada halaman ini? Tindakan ini tidak dapat dibatalkan.')) {
+                CMS_DB.resetPage(currentEditingPage).then(() => {
+                    alert('✓ Halaman berhasil direset ke konten asli');
+                    switchEditor(currentEditingPage);
+                    updateCMSStats();
+                }).catch(error => {
+                    console.error('Error resetting page:', error);
+                    alert('✗ Gagal reset: ' + error.message);
+                });
+            }
+        }
+
+        function closeEditor() {
+            document.getElementById('editor-container').style.display = 'none';
+            currentEditingPage = null;
+        }
+
+        function updateCMSStats() {
+            CMS_DB.getStats().then(stats => {
+                document.getElementById('stat-edits').textContent = stats.totalEdits;
+                document.getElementById('stat-pages').textContent = Object.keys(stats.pagesModified).length;
+                document.getElementById('stat-storage').textContent = stats.storage;
+                console.log('Stats updated:', stats);
+            }).catch(error => {
+                console.error('Error updating stats:', error);
+                document.getElementById('stat-storage').textContent = 'Error';
+            });
+        }
+
+        function autoBackupToDb() {
+            CMS_DB.createBackup().then(backupJson => {
+                return CMS_DB.saveBackupToDb(backupJson);
+            }).then(backupId => {
+                alert('✓ Backup berhasil disimpan ke database dengan ID: ' + backupId);
+                showBackupHistory();
+            }).catch(error => {
+                console.error('Error creating backup:', error);
+                alert('✗ Gagal membuat backup: ' + error.message);
+            });
+        }
+
+        function showBackupHistory() {
+            CMS_DB.getAllBackups().then(backups => {
+                const container = document.getElementById('backup-history');
+                
+                if (backups.length === 0) {
+                    container.innerHTML = '<p style="padding: 1rem; color: #999; text-align: center; margin: 0;">Tidak ada backup</p>';
+                    return;
+                }
+
+                let html = '<table style="width: 100%; border-collapse: collapse;">';
+                html += '<thead><tr style="background: #f5f5f5; border-bottom: 1px solid #ddd;">';
+                html += '<th style="padding: 0.75rem; text-align: left; font-weight: 600;">Nama</th>';
+                html += '<th style="padding: 0.75rem; text-align: left; font-weight: 600;">Tanggal</th>';
+                html += '<th style="padding: 0.75rem; text-align: center; font-weight: 600;">Aksi</th>';
+                html += '</tr></thead><tbody>';
+
+                backups.forEach(backup => {
+                    const date = new Date(backup.timestamp).toLocaleString('id-ID');
+                    html += '<tr style="border-bottom: 1px solid #eee;">';
+                    html += `<td style="padding: 0.75rem;">${backup.name}</td>`;
+                    html += `<td style="padding: 0.75rem;">${date}</td>`;
+                    html += `<td style="padding: 0.75rem; text-align: center;">`;
+                    html += `<button class="btn btn-secondary" onclick="restoreBackupDB(${backup.id})" style="padding: 0.5rem 0.75rem; font-size: 0.85rem; margin: 0;">Restore</button>`;
+                    html += `<button class="btn btn-secondary" onclick="deleteBackupDB(${backup.id})" style="padding: 0.5rem 0.75rem; font-size: 0.85rem; margin-left: 0.5rem; background-color: #dc3545;">Delete</button>`;
+                    html += '</td>';
+                    html += '</tr>';
+                });
+
+                html += '</tbody></table>';
+                container.innerHTML = html;
+            }).catch(error => {
+                console.error('Error loading backup history:', error);
+                document.getElementById('backup-history').innerHTML = '<p style="padding: 1rem; color: #dc3545; text-align: center; margin: 0;">Error loading backups</p>';
+            });
+        }
+
+        function restoreBackupDB(backupId) {
+            if (confirm('Apakah Anda yakin ingin restore backup ini? Data saat ini akan ditimpa.')) {
+                CMS_DB.restoreBackupById(backupId).then(() => {
+                    alert('✓ Backup berhasil direstore');
+                    updateCMSStats();
+                    showBackupHistory();
+                }).catch(error => {
+                    console.error('Error restoring backup:', error);
+                    alert('✗ Gagal restore: ' + error.message);
+                });
+            }
+        }
+
+        function deleteBackupDB(backupId) {
+            if (confirm('Apakah Anda yakin ingin menghapus backup ini?')) {
+                CMS_DB.deleteBackup(backupId).then(() => {
+                    alert('✓ Backup berhasil dihapus');
+                    showBackupHistory();
+                }).catch(error => {
+                    console.error('Error deleting backup:', error);
+                    alert('✗ Gagal hapus: ' + error.message);
+                });
+            }
+        }
+
+        function exportBackup() {
+            CMS_DB.createBackup().then(backup => {
+                const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(backup);
+                const downloadAnchorNode = document.createElement('a');
+                downloadAnchorNode.setAttribute("href", dataStr);
+                downloadAnchorNode.setAttribute("download", `sdn268-backup-${new Date().toISOString().split('T')[0]}.json`);
+                document.body.appendChild(downloadAnchorNode);
+                downloadAnchorNode.click();
+                downloadAnchorNode.remove();
+                alert('✓ Backup berhasil diunduh');
+            }).catch(error => {
+                console.error('Error exporting backup:', error);
+                alert('✗ Gagal export: ' + error.message);
+            });
+        }
+
+        function importBackupFile(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const content = e.target.result;
+                CMS_DB.restoreBackup(content).then(success => {
+                    if (success) {
+                        alert('✓ Backup berhasil direstore');
+                        updateCMSStats();
+                        document.getElementById('importFile').value = '';
+                    }
+                }).catch(error => {
+                    console.error('Error importing backup:', error);
+                    alert('✗ Gagal import: ' + error.message);
+                });
+            };
+            reader.readAsText(file);
+        }
+
+        // Functions
+        function logout() {
+            if (confirm('Apakah Anda yakin ingin logout?')) {
+                sessionStorage.clear();
+                window.location.href = 'admin.html';
+            }
+        }
+
+        function addNews() {
+            alert('Tambah berita - fitur akan segera tersedia');
+        }
+
+        function viewNews() {
+            alert('Daftar berita - fitur akan segera tersedia');
+        }
+
+        function addStaff() {
+            alert('Tambah staff - fitur akan segera tersedia');
+        }
+
+        function viewStaff() {
+            alert('Daftar staff - fitur akan segera tersedia');
+        }
+
+        function uploadGallery() {
+            alert('Upload galeri - fitur akan segera tersedia');
+        }
+
+        function viewGallery() {
+            alert('Lihat galeri - fitur akan segera tersedia');
+        }
+
+        function saveSettings() {
+            alert('Pengaturan akan disimpan - fitur akan segera tersedia');
+        }
+    </script>
+</body>
+</html>
